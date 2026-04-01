@@ -1,0 +1,573 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_LayoutPage_Landing.cshtml";
+}
+
+@model CRM.Models.Login
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    @*<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>*@
+    @*<script src="~/Scripts/Charts.min.js" type="module"></script>*@
+    <script src="~/Scripts/jquery.canvasjs.min.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <link href="~/Content/chosen.min.css" rel="stylesheet" />
+    <script src="~/Scripts/chosen.jquery.min.js"></script>
+    <!-- jsCalendar v1.4.3 Javascript and CSS from unpkg cdn -->
+    @*<script src="https://unpkg.com/simple-jscalendar@1.4.3/source/jsCalendar.min.js" integrity="sha384-JqNLUzAxpw7zEu6rKS/TNPZ5ayCWPUY601zaig7cUEVfL+pBoLcDiIEkWHjl07Ot" crossorigin="anonymous"></script>*@
+    @*<script src="~/Scripts/jsCalendar.min.js"></script>*@
+    @*<link rel="stylesheet" href="https://unpkg.com/simple-jscalendar@1.4.3/source/jsCalendar.min.css" integrity="sha384-+OB2CadpqXIt7AheMhNaVI99xKH8j8b+bHC8P5m2tkpFopGBklD3IRvYjPekeWIJ" crossorigin="anonymous">*@
+    @*<link rel="stylesheet" href="~/Content/jsCalendar.css" />*@
+
+    @*<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>*@
+    <script src="~/Scripts/jquery-ui-1.13.2.min.js"></script>
+    @*<link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">*@
+    <link rel="stylesheet" href="~/Content/themes/base/jquery-ui.min.css" />
+
+    <script src="~/Scripts/CRM/Login/Mainpage.js"></script>
+    <style type="text/css">
+        .svg-icon.search-icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+        }
+
+        ​.wrapper {
+            width: 100%;
+        }
+
+        .menu {
+            /*background: #222;*/
+            float: left;
+            display: block;
+        }
+
+        .icon {
+            max-width: 1em
+        }
+
+        .menu ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0.2em 0.5em;
+        }
+
+        .menu li {
+            margin: 0
+        }
+
+        .menu a, .menu a:visited {
+            /*color: white;*/
+            text-decoration: none;
+        }
+
+        .text {
+            display: inline;
+            margin: 0;
+        }
+
+        .content {
+            display: block;
+        }
+
+        @@media only screen and (max-width: 500px) {
+            .text {
+                display: none;
+            }
+        }
+
+        .collapsible {
+            background-color: #777;
+            color: white;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body style="padding: 10px">
+    @using (Html.BeginForm("Mainpage", "Login", FormMethod.Post, new { id = "formMainpage" }))
+    {
+        if (CRM.UI.Helpers.CommonHelper.ThisUserSession != null)
+        {
+            <div class="row" style="border-left:solid 1pt;">
+                <div class="col-md-3" style="">
+                    @*<div class="row">
+                            <div class="col-md-1">
+                                &nbsp;
+                            </div>
+                            <div class="col-md-11">
+                                <h4>Modules</h4>
+                            </div>
+                        </div>*@
+                    @*<div class="sidebar-wrapper" style="padding: 10px 0px 10px 10px; width: 90%; height: 100%">
+                            <p>
+                                <img src="~/Content/Images/Operation.jpg" title="A" alt="text" style="height:30px; width:29px;" />
+                                <span class="" style="font-size:11pt;">
+                                    @Html.ActionLink("Operations", "Search", "CustomerDetails", new { sentFromLanding = true, module = "Operations" }, null)
+                                </span>
+                            </p>
+                            <p>
+                                <img src="~/Content/Images/Manage_data.jpg" title="B" alt="text1" style="height: 29px; width: 30px; font-size: 11pt" />
+                                <span class="" style="font-size:11pt;">
+                                    @Html.ActionLink("Manage Data", "Search", "CustomerDetails", new { IsmanageData = 1, module = "Manage%20Data" }, null)
+                                </span>
+                            </p>
+                            <p>
+                                <img src="~/Content/Images/Schedule_callback.jpg" title="C" alt="text2" style="height: 30px; width:32px; font-size: 10pt" />
+                                <span class="" style="font-size:11pt;">
+                                    @Html.ActionLink("Schedule a Callback", "AddNew", "ScheduledCallbacks", new { sentFromLanding = true, module = "Schedule%20a%20Callback" }, null)
+                                </span>
+                            </p>
+                            <p>
+                                <img src="~/Content/Images/Manage_data.jpg" title="B" alt="text1" style="height: 29px; width: 30px; font-size: 11pt" />
+                                <span class="" style="font-size:11pt;">
+                                    <a href="javascript:redirectToCallback()">Manage Calback(s)</a>
+                                </span>
+                            </p>
+                            <p>
+                                <img src="~/Content/Images/Enrollment1.jpg" title="D" alt="text3" style="height: 27px; width: 31px;" />
+                                <span class="" style="font-size:11pt;">
+                                    @Html.ActionLink("Enrollment", "PrerequisitesForSale", "Sales", new { sentFromLanding = true, module = "Enrollment" }, null)
+                                </span>
+                            </p>
+                        </div>*@
+
+                    @*<div class="wrapper" style="padding: 0px 0px 10px 10px; width: 90%; height: 100%">
+                            <div class="menu bg-light border rounded-3">
+                                <ul>
+                                    <li>
+                                        <a href="/CustomerDetails/Search?sentFromLanding=true&module=Operations">
+                                            <img src="~/Content/Images/Operation.jpg" title="Operations" alt="Operations" style="height:30px; width:29px;" />
+                                            <p class="text">Operations</p>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/CustomerDetails/Search?sentFromLanding=true&module=Manage%20Data">
+                                            <img src="~/Content/Images/Manage_data.jpg" title="Manage Data" alt="Manage Data" style="height: 26px; width: 32px; font-size: 11pt" />
+                                            <p class="text">Manage Data</p>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/ScheduledCallbacks/AddNew?sentFromLanding=true&module=Schedule%20a%20Callback">
+                                            <img src="~/Content/Images/Schedule_callback_2.jpg" title="Schedule a Callback" alt="Schedule a Callback" style="height: 28px; width:30px; font-size: 10pt" />
+                                            <p class="text">Schedule a Callback</p>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:redirectToCallback()">
+                                            <img src="~/Content/Images/Manage_data.jpg" title="Manage Callback(s)" alt="Manage Callback(s)" style="height: 26px; width:32px; font-size: 10pt" />
+                                            <p class="text">Manage Callback(s)</p>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/Sales/PrerequisitesForSale?sentFromLanding=true&module=Enrollment">
+                                            <img src="~/Content/Images/Enrollment.jpg" title="Enrollment" alt="Enrollment" style="height: 26px; width:28px; font-size: 10pt" />
+                                            <p class="text">Enrollment</p>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="content">
+                                <input type="button" id="toggleButton" value="&#9776;" />
+                            </div>
+                        </div>*@
+                    <div class="wrapper bg-light border rounded-3" style="padding: 10px 0px 0px 0px; width: 90%; height: 43%">
+                        <h4 style="text-align: center">Modules</h4>
+                        <div class="menu" style="padding: 0px 0px 0px 0px; width: 100%; height: 100%">
+                            <ul class="list-group list-group-flush" id="ulCrmFlow">
+                                <li class="list-group-item">
+                                    <a href="/CustomerDetails/Search?sentFromLanding=true&module=Operations">
+                                        <img src="~/Content/Images/Operation.jpg" title="Operations" alt="Operations" style="height:30px; width:40px;" />
+                                        <p class="text">Operations</p>
+                                    </a>
+                                </li>
+                                <li class="list-group-item">
+                                    <a href="/CustomerDetails/Search?sentFromLanding=true&module=Manage%20Data&mode=Edit">
+                                        <img src="~/Content/Images/Manage_data.jpg" title="Manage Data" alt="Manage Data" style="height: 26px; width: 40px; font-size: 11pt" />
+                                        <p class="text">Manage Data</p>
+                                    </a>
+                                </li>
+                                <li class="list-group-item">
+                                    <a href="/ScheduledCallbacks/AddNew?sentFromLanding=true&module=Schedule%20a%20Callback">
+                                        <img src="~/Content/Images/Schedule_callback_2.jpg" title="Schedule a Callback" alt="Schedule a Callback" style="height: 35px; width:38px; font-size: 10pt" />
+                                        <p class="text">Schedule a Callback</p>
+                                    </a>
+                                </li>
+                                @*<li class="list-group-item">
+                                    <a href="javascript:redirectToCallback()">
+                                        <img src="~/Content/Images/Manage_data.jpg" title="Manage Callback(s)" alt="Manage Callback(s)" style="height: 26px; width:40px; font-size: 10pt" />
+                                        <p class="text">Manage Callback(s)</p>
+                                    </a>
+                                </li>*@
+                                <li class="list-group-item">
+                                    <a href="/Sales/PrerequisitesForSale?sentFromLanding=true&module=Enrollment">
+                                        <img src="~/Content/Images/Enrollment.jpg" title="Enrollment" alt="Enrollment" style="height: 30px; width:38px; font-size: 10pt" />
+                                        <p class="text">Enrollment</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6" style="padding-top: 2px;">
+                    <h4>Agent Dashboard</h4>
+                    @*<div class="row" style="border: solid 1pt;">
+                        <div class="col-md-3">
+                            Overall
+                        </div>
+                        <div class="col-md-3" style="border-style:solid; align-content:center;">
+                            <span class="card-title text-danger">
+                                Total Submissions
+                            </span>
+                            <br />
+                            <span><b>2000</b></span>
+                        </div>
+                        <div class="col-md-3" style="border-style:solid; align-content:center;">
+                            <span class="card-title text-danger">
+                                Call Handled
+                            </span>
+                            <br />
+                            <span> <b>450 </b></span>
+                        </div>
+                        <div class="col-md-3" style="border-style:solid; align-content:center;">
+                            <span class="card-title text-danger">
+                                Conversion Rate
+                            </span>
+                            <br />
+                            <span> <b>25% </b></span>
+                        </div>
+                    </div>*@
+                    <div class="row" style="border: solid 1pt;">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-12" style="align-content:center; text-align: center;">
+                                    <span class="card-title text-dark text-decoration-underline">
+                                        <h5>Overall</h5>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4" style="height:65px; align-content:center; text-align: center;">
+                                    <span class="card-title text-danger">
+                                        Call(s) Handled
+                                    </span>
+                                    <br />
+                                    <span> <b><label id="statsTotalSubmission">2000</label></b></span>
+                                </div>
+                                <div class="col-md-4" style="height: 65px; align-content: center; text-align: center;">
+                                    <span class="card-title text-danger">
+                                        Total Submissions
+                                    </span>
+                                    <br />
+                                    <span> <b><label id="statsCallHandled">450</label></b></span>
+                                </div>
+                                <div class="col-md-4" style="height: 65px; align-content: center; text-align: center;">
+                                    <span class="card-title text-danger">
+                                        Conversion Rate
+                                    </span>
+                                    <br />
+                                    <span> <b><label id="statsConversionRate">25</label>%</b></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <div id="agentPerfStats" class="row">
+                        <ul>
+                            <li><a href="#tabs-1">YTD</a></li>
+                            <li><a href="#tabs-2">MTD</a></li>
+                            <li><a href="#tabs-3">Last 7 days</a></li>
+                            <li><a href="#tabs-4">Last 3 days</a></li>
+                            <li><a href="#tabs-5">Today</a></li>
+                        </ul>
+                        <div id="tabs-1">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="row" id="dvYTD">
+                                        <div class="col-md-4" style="height:65px; align-content:center; text-align: center;">
+                                            <span class="card-title text-danger">
+                                                Call(s) Handled
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsTotalSubmission_YTD">200</label></b></span>
+                                        </div>
+                                        <div class="col-md-4" style="height: 65px; align-content: center; text-align: center;">
+                                            <span class="card-title text-danger">
+                                                Total Submissions
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsCallHandled_YTD">45</label> </b></span>
+                                        </div>
+                                        <div class="col-md-4" style="height: 65px; align-content: center; text-align: center;">
+                                            <span class="card-title text-danger">
+                                                Conversion Rate
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsConversionRate_YTD">35</label>%</b></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div id="chartContainer_YTD_1" style="width: 100%; height: 268px"></div>
+                                        </div>
+                                        <div class="col-md-2">
+
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div id="chartContainer_YTD_2" style="width: 100%; height: 268px"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="tabs-2">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="row" id="dvMTD">
+                                        <div class="col-md-4" style="height: 65px; align-content: center; text-align: center;">
+                                            <span class="card-title text-danger">
+                                                Call(s) Handled
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsTotalSubmission_MTD">20</label></b></span>
+                                        </div>
+                                        <div class="col-md-4" style="height: 65px; align-content: center; text-align: center;">
+                                            <span class="card-title text-danger">
+                                                Total Submissions
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsCallHandled_MTD">5</label> </b></span>
+                                        </div>
+                                        <div class="col-md-4" style="height: 65px; align-content: center; text-align: center;">
+                                            <span class="card-title text-danger">
+                                                Conversion Rate
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsConversionRate_MTD">25</label>%</b></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div id="chartContainer_MTD_1" style="width: 100%; height: 268px"></div>
+                                        </div>
+                                        <div class="col-md-2">
+
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div id="chartContainer_MTD_2" style="width: 100%; height: 268px"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="tabs-3">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="row" id="dv7days">
+                                        <div class="col-md-4" style="height:65px; align-content:center; text-align:center;">
+                                            <span class="card-title text-danger">
+                                                Call(s) Handled
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsTotalSubmission_Last7days">4</label></b></span>
+                                        </div>
+                                        <div class="col-md-4" style="height: 65px; align-content: center; text-align: center;">
+                                            <span class="card-title text-danger">
+                                                Total Submissions
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsCallHandled_Last7days">4</label></b></span>
+                                        </div>
+                                        <div class="col-md-4" style="height: 65px; align-content: center; text-align: center;">
+                                            <span class="card-title text-danger">
+                                                Conversion Rate
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsConversionRate_Last7days">100</label>%</b></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div id="chartContainer_7days_1" style="width: 100%; height: 268px"></div>
+                                        </div>
+                                        <div class="col-md-2">
+
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div id="chartContainer_7days_2" style="width: 100%; height: 268px"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="tabs-4">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="row" id="dv3days">
+                                        <div class="col-md-4" style="height:65px; align-content:center; text-align: center;">
+                                            <span class="card-title text-danger">
+                                                Call(s) Handled
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsTotalSubmission_Last3days">2</label></b></span>
+                                        </div>
+                                        <div class="col-md-4" style="height: 65px; align-content: center; text-align: center;">
+                                            <span class="card-title text-danger">
+                                                Total Submissions
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsCallHandled_Last3days">2</label></b></span>
+                                        </div>
+                                        <div class="col-md-4" style="height: 65px; align-content: center; text-align: center;">
+                                            <span class="card-title text-danger">
+                                                Conversion Rate
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsConversionRate_Last3days">100</label>%</b></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div id="chartContainer_3days_1" style="width: 100%; height: 268px"></div>
+                                        </div>
+                                        <div class="col-md-2">
+
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div id="chartContainer_3days_2" style="width: 100%; height: 268px"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="tabs-5">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="row" id="dvToday">
+                                        <div class="col-md-4" style="height:65px; align-content:center; text-align: center;">
+                                            <span class="card-title text-danger">
+                                                Call(s) Handled
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsTotalSubmission_Today">1</label></b></span>
+                                        </div>
+                                        <div class="col-md-4" style="height: 65px; align-content: center; text-align: center;">
+                                            <span class="card-title text-danger">
+                                                Total Submissions
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsCallHandled_Today">0</label></b></span>
+                                        </div>
+                                        <div class="col-md-4" style="height: 65px; align-content: center; text-align: center;">
+                                            <span class="card-title text-danger">
+                                                Conversion Rate
+                                            </span>
+                                            <br />
+                                            <span> <b><label id="statsConversionRate_Today">0%</label>%</b></span>
+                                        </div>
+                                    </div>
+                                    @*<div class="row" id="dvMTD1" style="display:none;">
+                                        <div class="col-md-4" style="padding: 0px">
+                                            <table style="width: 100%; border-width: 1px; border-style: solid">
+                                                <thead>
+                                                    <tr class="dt-head-center">
+                                                        <th class="dt-head-center text-danger" style="height: 10px; width: 15px; border-width: 0px 1px 0px 0px; border-style: solid" scope="col">MA</th>
+                                                        <th class="dt-head-center text-danger" style="height: 10px; width: 15px; border-width: 0px 1px 0px 0px; border-style: solid" scope="col">PDP</th>
+                                                        <th class="dt-head-center text-danger" style="height: 10px; width: 15px; border-width: 0px 1px 0px 0px; border-style: solid" scope="col">MS</th>
+                                                        <th class="dt-head-center text-danger" style="height: 10px; width: 15px; border-width: 0px 1px 0px 0px; border-style: solid" scope="col">Ancilary</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td style="border-width: 0px 1px 0px 0px; border-style: solid">64</td>
+                                                        <td style="border-width: 0px 1px 0px 0px; border-style: solid">29</td>
+                                                        <td style="border-width: 0px 1px 0px 0px; border-style: solid">7</td>
+                                                        <td style="border-width: 0px 1px 0px 0px; border-style: solid">5</td>
+                                                    </tr>
+                                                </tbody>
+                                                <br />
+                                            </table>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <table style="width: 100%; border-width: 1px; border-style: solid">
+                                                <thead>
+                                                    <tr class="dt-head-center">
+                                                        <th class="dt-head-center text-danger" style="height: 10px; width: 15px; border-width: 1px; border-style: solid" colspan="2"><span align="center">Lapse</span></th>
+                                                        <th class="dt-head-center text-danger" style="height: 10px; width: 15px; border-width: 1px; border-style: solid" colspan="2" nowrap="nowrap">Cross Sell</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td style="border-width: 0px 1px 0px 0px; border-style: solid">05</td>
+                                                        <td style="border-width: 0px 1px 0px 0px; border-style: solid">3%</td>
+                                                        <td style="border-width: 0px 1px 0px 0px; border-style: solid">02</td>
+                                                        <td style="border-width: 0px 1px 0px 0px; border-style: solid">0.20%</td>
+                                                    </tr>
+                                                </tbody>
+                                                <br />
+                                            </table>
+                                        </div>
+                                    </div>*@
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div id="chartContainer_Today_1" style="width: 100%; height: 268px"></div>
+                                        </div>
+                                        <div class="col-md-2">
+
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div id="chartContainer_Today_2" style="width: 100%; height: 268px"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3" style="padding-top: 2px; padding-left: 50px">
+                    <div class="row">
+                        <div class="col-md-2">&nbsp;</div>
+                        <div class="col-md-10"><h4>Callbacks calendar</h4></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2">&nbsp;</div>
+                        <div class="col-md-8">
+                            <input type="date" id="callbacksCalendar" class="form-control" />
+                        </div>
+                        <div class="col-md-2">
+                            <div class="row" style="padding-top:0px;">
+                                @*<div class="jsCalendar classic-theme red" id="callbacksCalendar"></div>*@
+                                @*<input type="date" id="callbackClndr" style="display: none" />*@
+                                @Html.Hidden("selectedDate")
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-md-2">&nbsp;</div>
+                        <div class="col-md-10">
+                            <div id="CallbacksForSelectedDate"></div>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-md-2">&nbsp;</div>
+                        <div class="col-md-10">
+                            <h4>Upcoming callbacks</h4> <a id="slideOpen" href="javascript:slideOpen()">+</a>&nbsp;<a id="slideClose" href="javascript:slideClose()">-</a>
+                            <div id="Upcoming5Callbacks"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</body>
+</html>

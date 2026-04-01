@@ -1,0 +1,155 @@
+﻿
+@{
+    ViewBag.Title = "ChartReport";
+    Layout = "~/Views/Shared/_Layout_Provider.cshtml";
+}
+
+<link href="~/Content/Styles/ChartStyle.css" rel="stylesheet" />
+
+<div class="d-flex justify-content-between align-items-center content-header">
+    <h4 class="fw-semibold text-dark">Charts</h4>
+</div>
+<hr />
+<div class=" date-panel">
+    Select Date Range (filter by Application Submit Date): <input type="text" id="dateRange" placeholder="Select date range..." />
+    <button id="showreport" class=" btn btn-md provider-btn">Submit</button>
+</div>
+
+<div class="dashboard-row">
+    <div class="dashboard-card">
+        <div class="card-content">
+            <h5>Application Status</h5>
+            <div class="total-label" id="appStatusTotal"></div>
+            <canvas id="applicatioStatusDougnutChart"></canvas>
+        </div>
+    </div>
+    <div class="dashboard-card">
+        <div class="card-content">
+            <h5>FollowUp Status</h5>
+            <div class="total-label" id="followUpTotal"></div>
+            <canvas id="followUpPieChart"></canvas>
+        </div>
+    </div>
+    <div class="dashboard-card">
+        <div class="card-content">
+            <h5>TAT Status</h5>
+            <div class="total-label" id="TATStatusTotal"></div>
+            <canvas id="TATStatusDougnutChart"></canvas>
+        </div>
+    </div>
+
+</div>
+<div class="dashboard-container">
+    <div class="dashboard-card bar-card">
+        <div class="card-content">
+            <h5>PSV Check Status</h5>
+            @*<div class="total-label" id="psvTotal"></div>*@
+            <canvas id="PSVStatusStackChart"></canvas>
+        </div>
+    </div>
+    @if (Session["UserRole"].ToString() != "UserAgent")
+    {
+        <div class="dashboard-card">
+            <div class="card-content donut-card">
+                <h5>Audit Status</h5>
+                <div class="total-label" id="auditorTotal"></div>
+                <canvas id="auditorDougnutChart"></canvas>
+            </div>
+        </div> 
+    }
+</div>
+@if (Session["UserRole"].ToString() != "UserAgent")
+{
+    <div class="dashboard-container">
+        <div class="dashboard-card error-card">
+            <div class="card-content">
+                <h5>Error Category</h5>
+                <div class="total-label" id="errorCategoryTotal"></div>
+                <canvas id="auditErroCategoryBarChart"></canvas>
+            </div>
+        </div>
+        <div class="dashboard-card">
+            <div class="card-content">
+                <h5>Quality (DPO)</h5>
+                @*<div class="total-label" id="auditorTotal"></div>*@
+                <canvas id="auditErroPercentageBarChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-8">
+            <div class="dashboard-container">
+                <div class="dashboard-card">
+                    <div class="card-content">
+                        <h5>Daily Error Trends</h5>
+                        <div class="total-label" id="errorCountTotal"></div>
+                        <canvas id="auditErroCountBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script>
+    let myDougnutChart, myPieChart, myStackChart, TATChart;
+    let auditorChart, errorCategoryBarChart, erroPerBarChart, errrCountBarChart;
+    window.SessionData = {
+    userRole: '@Session["UserRole"].ToString()',
+    };
+
+    $(document).ready(function () {
+
+        $.fn.dataTable.ext.search.push(
+            function (settings, data, dataIndex) {
+                var min = $('#dateRange').data('daterangepicker')?.startDate;
+                var max = $('#dateRange').data('daterangepicker')?.endDate;
+                var date = moment(data[1], 'YYYY-MM-DD'); // Assuming date is in 2nd column (index 1)
+
+                if (!min || !max) return true;
+                return date.isBetween(min, max, null, '[]'); // Inclusive
+            }
+        );
+
+        const dateRange = getOneMonthRange();
+
+        $('#dateRange').val(dateRange.from + ' to ' + dateRange.to);
+        pieChart(dateRange.from, dateRange.to);
+
+        // Initialize Date Range Picker
+        $('#dateRange').daterangepicker({
+            autoUpdateInput: false,
+            minDate: moment().subtract(1, 'years'),
+            //maxDate: moment(),
+            opens: 'center',   // or 'left' / 'right' based on layout
+            drops: 'down',
+            locale: {
+                cancelLabel: 'Clear'
+            }
+        });
+
+        $('#dateRange').on('apply.daterangepicker', function (ev, picker) {
+            $(this).val(picker.startDate.format('MM-DD-YYYY') + ' to ' + picker.endDate.format('MM-DD-YYYY'));
+        });
+
+        $('#dateRange').on('cancel.daterangepicker', function (ev, picker) {
+            $(this).val('');
+        });
+
+        $('#showreport').click(function () {
+            event.preventDefault();
+
+
+            var dateStr = $('#dateRange').val();
+
+            if (dateStr === '') {
+                alert("Please select Date Range!");
+                return;
+            }
+            const [fromDate, toDate] = dateStr.split("to").map(str => str.trim());
+
+            pieChart(fromDate, toDate);
+        })
+
+    });
+</script>
+<script src="~/Scripts/CRM/Provider/Chart.js"></script>

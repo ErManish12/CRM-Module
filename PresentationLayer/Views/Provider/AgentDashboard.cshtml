@@ -1,0 +1,224 @@
+﻿@model IEnumerable<CRM.Models.ProviderDetails>
+@{
+    ViewBag.Title = "Agent Dashboard";
+    Layout = "~/Views/Shared/_Layout_Provider.cshtml";
+}
+
+@{
+    int rush = 0, superrush = 0, normal = 0, PastDue = 0;
+}
+
+<link href="~/Content/Styles/dashboard.css" rel="stylesheet" />
+
+<div class="d-flex justify-content-between align-items-center content-header">
+    <h4 class="fw-semibold text-dark">Provider List</h4>
+</div>
+<hr />
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div id="DueIn0to5Days" class="summary-card" onclick="filterTable('Due in 0-5 Days')">
+            <div>
+                <h5>@ViewData["Due0to5Count"]</h5>
+                <div>Due in 0–5 Days</div>
+            </div>
+            <span class="material-icons  due-0-5">schedule</span>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div id="DueIn6to10Days" class="summary-card" onclick="filterTable('Due in 6-10 Days')">
+            <div>
+                <h5>@ViewData["Due6to10Count"]</h5>
+                <div>Due in 6–10 Days</div>
+            </div>
+            <span class="material-icons due-6-10">event</span>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div id="DueIn15Days" class="summary-card due-15" onclick="filterTable('Due in 11-15 Days')">
+            <div>
+                <h5>@ViewData["Due11to15Count"]</h5>
+                <div>Due in 11–15 Days</div>
+            </div>
+            <span class="material-icons due-15">task_alt</span>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div id="PastDue" class="summary-card" onclick="filterTable('Past Due')">
+            <div>
+                <h5>@ViewData["PastDueCount"]</h5>
+                <div>Past Due</div>
+            </div>
+            <span class="material-icons past-due">error</span>
+        </div>
+    </div>
+</div>
+
+<div class="table-section">
+    <div class="table-wrapper" width="100%">
+        <table id="providerData" class="table-bordered display nowrap" style="width:100%; font-size:13px;">
+            <thead class="table-secondary" style="text-align: center;">
+                <tr>
+                    <th>Provider Name</th>
+                    <th>Provider NPI</th>
+                    <th>Provider Type</th>
+                    <th>Application Status</th>
+                    <th>Provider Contact</th>
+                    <th>Provider Email</th>
+                    <th>Application Submit Date</th>
+                    <th>Allocation Date</th>
+                    <th>RequestType</th>
+                    <th>StateApplication</th>
+                    <th>SubmittedDocument</th>
+                    <th>AlreadyCredIn24Month</th>
+                    <th>NPDBCheck</th>
+                    <th>FederalStateOIG</th>
+                    <th>SAM</th>
+                    <th>StateLicenseVerification</th>
+                    <th>DEARegistration</th>
+                    <th>BoardCertificationVerification</th>
+                    <th>EducationVerification</th>
+                    <th>MedicareOptOutQuery</th>
+                    <th>InitialRequestDate</th>
+                    <th>FollowUp1</th>
+                    <th>FollowUp2</th>
+                    <th>FollowUp3</th>
+                    <th>CommitteeSubmitDate</th>
+                    <th>CommitteeDecisionDate</th>
+                    <th>Comments</th>
+                    <th>User</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody style="text-align:center;">
+                @if (Model != null)
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr data-status="@item.Status">
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ProviderName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ProviderNPI)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ProviderType)
+                            </td>
+                            <td>
+                                <span class="bullet" style="background-color:@GetRowColor(item.Status)"></span>
+                                @Html.DisplayFor(modelItem => item.ApplicationStatus)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ProviderContact)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ProviderEmail)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ApplicationSubmitDate)
+                            </td>
+                            <td> @Html.DisplayFor(modelItem => item.AllocationDate)</td>
+                            <td>@Html.DisplayFor(modelItem => item.RequestType)</td>
+                            <td>@Html.DisplayFor(modelItem => item.StateApplication)</td>
+                            <td>@Html.DisplayFor(modelItem => item.SubmittedDocument)</td>
+                            <td>@Html.DisplayFor(modelItem => item.AlreadyCredIn24Month)</td>
+                            <td>@Html.DisplayFor(modelItem => item.NPDBCheck)</td>
+                            <td>@Html.DisplayFor(modelItem => item.FederalStateOIG)</td>
+                            <td>@Html.DisplayFor(modelItem => item.SAM)</td>
+                            <td>@Html.DisplayFor(modelItem => item.StateLicenseVerification)</td>
+                            <td>@Html.DisplayFor(modelItem => item.DEARegistration)</td>
+                            <td>@Html.DisplayFor(modelItem => item.BoardCertificationVerification)</td>
+                            <td>@Html.DisplayFor(modelItem => item.EducationVerification)</td>
+                            <td>@Html.DisplayFor(modelItem => item.MedicareOptOutQuery)</td>
+                            <td>@Html.DisplayFor(modelItem => item.InitialRequestDate)</td>
+                            <td>@Html.DisplayFor(modelItem => item.FollowUp1)</td>
+                            <td>@Html.DisplayFor(modelItem => item.FollowUp2)</td>
+                            <td>@Html.DisplayFor(modelItem => item.FollowUp3)</td>
+                            <td>@Html.DisplayFor(modelItem => item.CommitteeSubmitDate)</td>
+                            <td>@Html.DisplayFor(modelItem => item.CommitteeDecisionDate)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Comments)</td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.User)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Status)
+                            </td>
+                            <td> 
+                                <a href="/Provider/ProviderInformation?NPI=@item.ProviderNPI"><i class="fas fa-edit"></i></a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="28"> No data found !</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+
+        $('#providerData').DataTable().destroy();
+
+        providerTable = $("#providerData").DataTable({
+            "scrollX": true,
+            "bLengthChange": false,
+            "ordering": false,
+            "buttons": ['excel'],
+            "layout": {
+                topStart: {
+                    buttons: [{
+                        extend: 'excel',
+                        text: 'Export Excel',
+                        title: 'Provider Data',
+                        filename: function () {
+                            const now = new Date();
+                            return '@CRM.UI.Helpers.CommonHelper.ThisUserSession.LoginDetails.User.UserId' + '_' + `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}-${now.getFullYear()}`;
+                        },
+                        exportOptions: {
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] // Export all columns, even hidden ones
+                        }
+                    }]
+                }
+            },
+            autoWidth: false,
+            responsive: false, // Optional: makes it adapt better to screen size
+            columnDefs: [
+                { targets: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], visible: false, autoWidth: true }
+            ]
+
+        }).columns.adjust().draw();
+    });
+
+    function filterTable(status) {
+        ;
+        if (status === "All") {
+            providerTable.column(28).search('').draw(); // clear filter
+        } else {
+            providerTable.column(28).search(status).draw();
+        }
+    }
+</script>
+@functions {
+    public string GetRowColor(string status)
+    {
+        switch (status)
+        {
+            case "Past Due":
+                return "var(--bloodred-mix)";
+            case "Due in 0-5 Days":
+                return "var(--red-mix)";
+            case "Due in 6-10 Days":
+                return "var(--amber-mix)";
+            case "Due in 11-15 Days":
+                return "var(--green-mix)";
+            default:
+                return "transparent";
+        }
+    }
+}
+
+

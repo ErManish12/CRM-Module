@@ -1,0 +1,211 @@
+﻿@model CRM.Models.PagedResult<CRM.Models.ProviderDetails>
+@using System.Linq;
+@using CRM.Common;
+@{
+    ViewBag.Title = "QA Dashborad";
+    Layout = "~/Views/Shared/_Layout_Provider.cshtml";
+}
+
+<link href="~/Content/Styles/dashboard.css" rel="stylesheet" />
+<div class="d-flex justify-content-between align-items-center content-header">
+    <h4 class="fw-semibold text-dark">Dashboard</h4>
+</div>
+<hr />
+<div class="table-section">
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="navitem" role="presentation">
+            <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home"
+                    type="button" role="tab" aria-controls="home" aria-selected="true">
+                Pending
+            </button>
+        </li>
+        <li class="navitem" role="presentation">
+            <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile"
+                    type="button" role="tab" aria-controls="profile" aria-selected="false">
+                Completed
+            </button>
+        </li>
+        @*<div class="d-flex gap-2 ms-auto upload-box">
+            <input type="file" class="form-control form-control-sm d-inline-block" id="formFileSm">
+            <button type="button" id="uploadBtn" class="btn btn-sm provider-btn">Upload</button>
+        </div>*@
+    </ul>
+    <div class="tab-content" id="myTabContent">
+        <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+            <div class="table-wrapper" width="100%">
+                <table id="providerData" class="table-bordered display nowrap dashboard-table" style="width:100%; font-size:12px;">
+                    <thead class="table-secondary" style="text-align: center;">
+                        <tr>
+                            <th>Provider Name</th>
+                            <th>Provider NPI</th>
+                            <th>Provider Type</th>
+                            <th>Application Status</th>
+                            <th>Application Submit Date</th>
+                            <th>Audit Assigned By</th>
+                            <th>Audit Assigned Date</th>
+                            <th>Agent ID</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody style="text-align: center; background-color: white;">
+                        @if (Model != null && Model.Items.Count() > 0)
+                        {
+                            foreach (var item in Model.Items)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ProviderName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ProviderNPI)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ProviderType)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ApplicationStatus)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ApplicationSubmitDate)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.AssignedBy)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.AssignedDate)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.User)
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <a href="/Provider/QualityAudit?NPI=@item.ProviderNPI"><i class="fas fa-edit"></i></a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+            <div class="table-wrapper" width="100%">
+                <table id="providerCompleteData" class="table-bordered display nowrap" style="width:100%; font-size:12px;">
+                    <thead class="table-secondary" style="text-align: center;">
+                        <tr>
+                            <th>Provider Name</th>
+                            <th>Provider NPI</th>
+                            <th>Provider Type</th>
+                            <th>Application Status</th>
+                            <th>Application Submit Date</th>
+                            <th>Audit Assigned By</th>
+                            <th>Audit Assigned Date</th>
+                            <th>Audit Completed Date</th>
+                            <th>Agent ID</th>
+                        </tr>
+                    </thead>
+                    <tbody style="text-align: center; background-color: white;">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        if ($.fn.DataTable.isDataTable('#providerData')) {
+            $('#exam').DataTable().destroy();
+        }
+        $("#providerData").DataTable({
+           "scrollX": true,
+           "bLengthChange": false,
+           "ordering": false,
+           "buttons": ['excel'],
+           "layout": {
+               topStart: {
+                   buttons: [{
+                       extend: 'excel',
+                       text: 'Export Excel',
+                       title: 'QA Data',
+                       filename: function () {
+                          const now = new Date();
+                           return '@CRM.UI.Helpers.CommonHelper.ThisUserSession.LoginDetails.User.UserId' + '_QA_' + `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}-${now.getFullYear()}`;
+                       },
+                       exportOptions: {
+                          columns: [0, 1, 2, 3, 4, 5] // Export all columns, even hidden ones
+                       }
+                   }]
+               },
+           },
+           autoWidth: false,
+           responsive: false
+        });
+
+        $('#profile-tab').click(function (e) {
+             e.preventDefault();
+             $.ajax({
+             url: "@Url.Action("GetPendingCompleteStatus", "Provider")",
+                 type: 'Get',
+                 contentType: false,
+                 processData: false,
+                 success: function (data) {
+                     $('#providerCompleteData').DataTable().destroy();
+                     const $tbody = $('#providerCompleteData tbody');
+                     $tbody.empty();
+                     if (data.response.length > 0) {
+                         let headers = Object.keys(data.response[0]);
+                         if (data.response[0].ProviderName != 0) {
+                             let tbody = '';
+                             $.each(data.response, function (i, val) {
+                                 tbody += '<tr>';
+                                 tbody += '<td>' + val.ProviderName + '</td>';
+                                 tbody += '<td>' + val.ProviderNPI + '</td>';
+                                 tbody += '<td>' + val.ProviderType + '</td>';
+                                 tbody += '<td>' + val.ApplicationStatus + '</td>';
+                                 tbody += '<td>' + val.ApplicationSubmitDate + '</td>';
+                                 tbody += '<td>' + val.AssignedBy + '</td>';
+                                 tbody += '<td>' + val.AssignedDate + '</td>';
+                                 tbody += '<td>' + val.CompletedDate + '</td>';
+                                 tbody += '<td>' + val.User + '</td>';
+                                 tbody += '</tr>';
+                             });
+
+                             $('#providerCompleteData tbody').html(tbody);
+                         } else {
+                             $('#providerCompleteData tbody').html('');
+                         }
+                     }
+
+                     $('#providerCompleteData').DataTable({
+                        "scrollX": true,
+                        "bLengthChange": false,
+                        "ordering": false,
+                        "buttons": ['excel'],
+                        "layout": {
+                            topStart: {
+                                buttons: [{
+                                    extend: 'excel',
+                                    text: 'Export Excel',
+                                    title: 'Completed QA Data',
+                                    filename: function () {
+                                       const now = new Date();
+                                        return '@CRM.UI.Helpers.CommonHelper.ThisUserSession.LoginDetails.User.UserId' + '_QA_' + `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}-${now.getFullYear()}`;
+                                    },
+                                    exportOptions: {
+                                       columns: [0, 1, 2, 3, 4, 5, 6, 7, 8] // Export all columns, even hidden ones
+                                    }
+                                }]
+                            },
+                        },
+                        autoWidth: false,
+                        responsive: false
+                     });
+                 },
+                 error: function () {
+                     $("#message").html("Error uploading file.");
+                 }
+             });
+        });
+    });
+</script>
+
+

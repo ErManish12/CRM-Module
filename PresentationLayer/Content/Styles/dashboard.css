@@ -1,0 +1,216 @@
+﻿div#providerTable_wrapper {
+    padding: 0 0 0 0;
+}
+
+table.dataTable thead tr {
+    background-color: #005071;
+    color: #fff;
+    height: 40px;
+    text-align: center;
+}
+
+table.dataTable tbody tr {
+    height: 40px;
+    text-align: left;
+}
+
+    table.dataTable tbody tr td {
+        padding: 0 10px;
+    }
+
+        table.dataTable tbody tr td i {
+            color: var(--primary-orange)
+        }
+
+.dataTables_filter input {
+    border-radius: 20px;
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+}
+
+button.dt-button.buttons-excel.buttons-html5 {
+    width: 95px;
+    background: #495057;
+    color: #fff;
+    font-size: 14px;
+    margin-top: 12px;
+    padding: 6px 0;
+    border-radius: 0px !important;
+}
+
+    button.dt-button.buttons-excel.buttons-html5:hover {
+        background: #8c949c;
+    }
+
+.dt-scroll-head {
+    display: none;
+}
+
+.d-md-flex {
+    display: block !important;
+}
+
+.upload-button {
+    margin-bottom: 1rem;
+}
+
+.modal-content {
+    border-radius: 10px;
+}
+
+.summary-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.summary-card {
+    background-color: var(--white-bg);
+    border-left: 5px solid var(--primary-orange);
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.58);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.material-icons.past-due {
+    color: var(--bloodred-mix);
+}
+
+.material-icons.due-0-5 {
+    color: var(--red-mix);
+}
+
+.material-icons.due-6-10 {
+    color: var(--amber-mix);
+}
+
+.material-icons.due-15 {
+    color: var(--green-mix);
+}
+
+.summary-card .material-icons {
+    font-size: 32px;
+}
+
+.summary-card:hover {
+    transform: scale(1.02);
+    transition: transform 0.2s ease;
+}
+
+.upload-box {
+    margin-bottom: 6px;
+}
+
+    .upload-box input[type="file"] {
+        width: auto;
+    }
+
+.row-color-0 {
+    background-color: #cbebbe !important;
+}
+
+.row-color-1 {
+    background-color: #f3e5be !important;
+}
+
+.row-color-default {
+    background-color: #f5c5c5 !important;
+}
+
+/* Blood Red */
+.row-color-BloodRed {
+    background-color: #ef5866 !important;
+    color: white !important;
+}
+
+.bullet {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.nav-tabs {
+    border-bottom: none;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid grey;
+    border-bottom-color: none;
+}
+
+    .nav-tabs .nav-link {
+        border: none;
+        background: #e7eff9;
+        color: #003366;
+        margin-right: 8px;
+        padding: 0.5rem 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+        .nav-tabs .nav-link:hover {
+            background: #d0e2f2;
+            color: #002244;
+        }
+
+        .nav-tabs .nav-link.active {
+            background: linear-gradient(90deg, #003366, #005599);
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-bottom-color: none;
+        }
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.dashboard-table thead {
+    background: #003366;
+    color: white;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #f5faff;
+}
+
+.dashboard-table td, table th {
+    vertical-align: middle;
+}
+
+.toolbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    margin-top: 25px;
+}
+
+.toolbar-left, .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+    .toolbar-left button {
+        font-size: 13px;
+        width: 130px;
+    }
+
+    .toolbar-left select, .appSubmitDate {
+        font-size: 13px;
+        width: 190px;
+    }
+
+    .toolbar-right button {
+        font-size: 13px;
+        width: 140px;
+    }

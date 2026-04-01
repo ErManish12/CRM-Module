@@ -1,0 +1,204 @@
+﻿@using CRM.UI.Helpers;
+@model CRM.Models.CampaignBasicDetails
+@{
+    ViewBag.Title = "Campaign Basic Details";
+    //Layout = "~/Views/Shared/_Layout_Campaign.cshtml";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style type="text/css">
+    .dropDownFont {
+        font-weight: 600;
+    }
+
+    form .error {
+        color: #ff0001;
+    }
+</style>
+<title>CRM - Campaign Basic Details</title>
+<link href="~/Content/chosen.min.css" rel="stylesheet" />
+<script src="~/Scripts/chosen.jquery.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/CRM/Campaign/BasicDetails.js"></script>
+<script src="~/Scripts/CRM/Common.js"></script>
+<h2>Campaign Basic Details</h2>
+<hr />
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "formCampaignBasicDetail" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="container bg-light border rounded-3" title="Basic Details">
+        @*<div style="text-decoration: underline; margin: 10px">Enter Campaign Details</div>*@
+        <div class="container" style="padding-top: 10px; padding-bottom: 10px">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="row">
+                &nbsp;
+                <input type="hidden" id="hdnCampaignID" value="@(Model != null?@Model.Campaign_ID:0)" />
+            </div>
+            <div class="row">
+                <input type="hidden" id="hdnCampaign_ID" value="@Model.Campaign_ID" />
+                <input type="hidden" id="hdnCampaign_Brand" value="@Model.Campaign_Brand" />
+                <input type="hidden" id="hdnProject_Owner" value="@Model.Project_Owner" />
+                <input type="hidden" id="hdnStakeholder" value="@Model.Stakeholder" />
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.Label("Campaign Name", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.Campaign_Name, new { htmlAttributes = new { @class = "form-control" } })
+                            @*@Html.ValidationMessageFor(model => model.Campaign_Name, "", new { @class = "text-danger" })*@
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.Label("Campaign Type", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(model => model.Campaign_Type, ViewData["CampaignType"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control" } })
+                            <a href="#" id="emailpreview">Preview</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @*@Html.Label("Wave", htmlAttributes: new { @class = "control-label col-md-6" })
+                            <div class="col-md-10">
+                                @Html.DropDownListFor(model => model.Wave, ViewData["Waves"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>*@
+                        @Html.LabelFor(model => model.Campaign_Brand, htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(model => model.Campaign_Brand, ViewData["CampaignBrand"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                &nbsp;
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Campaign_Recurrence_Type, htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(model => model.Campaign_Recurrence_Type, ViewData["RecurrenceType"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.HiddenFor(model => model.Campaign_Recurrence_Pattern)
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8" id="divRecurrenceWeekly" style="display: none">
+                    <div class="form-group">
+                        Recur every @Html.Editor("txtMonthly_Week", new { htmlAttributes = new { @class = "form-control", @style = "display:inline; width: 7%" } }) week(s) on:
+                        <br />
+                        @Html.CheckBox("chkSunday", false)
+                        @Html.Label("Sunday")
+                        @Html.CheckBox("chkMonday", false)
+                        @Html.Label("Monday")
+                        @Html.CheckBox("chkTuesday", false)
+                        @Html.Label("Tuesday")
+                        @Html.CheckBox("chkWednesday", false)
+                        @Html.Label("Wednesday")
+                        @Html.CheckBox("chkThursday", false)
+                        @Html.Label("Thursday")
+                        @Html.CheckBox("chkFriday", false)
+                        @Html.Label("Friday")
+                        @Html.CheckBox("chkSaturday", false)
+                        @Html.Label("Saturday")
+                    </div>
+                </div>
+                <div class="col-md-8" id="divRecurrenceMonthly" style="display: none">
+                    <div class="form-group">
+                        Day @Html.Editor("txtMonthly_Monthly_Day", new { htmlAttributes = new { @class = "form-control", @style = "display:inline; width: 7%" } }) of every
+                        @Html.Editor("txtMonthly_Monthly_Month", new { htmlAttributes = new { @class = "form-control", @style = "display:inline; width: 7%" } }) month(s)
+                    </div>
+                </div>
+                <div class="col-md-8" id="divRecurrenceYearly" style="display: none">
+                    <div class="form-group">
+                        Recur every @Html.Editor("txtYearly_Yearly_Year", new { htmlAttributes = new { @class = "form-control", @style = "display:inline; width: 7%" } }) year(s)
+                        on @Html.DropDownList("ddlYearly_Yearly_CalendarMonth", ViewData["CalendarMonths"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control", @style = "display:inline; width: 7%" } })
+                        @Html.Editor("txtYearly_Yearly_MonthDay", new { htmlAttributes = new { @placeholder = "day", @class = "form-control", @style = "display:inline; width: 8%" } })
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                &nbsp;
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.Label("Start Date", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.Start_Date, "{0:yyyy-MM-dd}", new { htmlAttributes = new { @class = "form-control", @type = "date" } })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.Label("Project Owner", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+                            @*@Html.EditorFor(model => model.Project_Owner, new { htmlAttributes = new { @class = "form-control" } })*@
+                            @Html.DropDownListFor(model => model.Project_Owner, ViewData["ProjectOwnerUsers"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Project_Owner, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.Label("Stakeholder", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+                            @*@Html.EditorFor(model => model.Stakeholder, new { htmlAttributes = new { @class = "form-control" } })*@
+                            @Html.DropDownListFor(model => model.Stakeholder, ViewData["StakeholderUsers"] as List<SelectListItem>, new { @multiple = "multiple", @class = "form-control chosen-select", title = "Use Ctrl to select multiple items" })
+                            @Html.ValidationMessageFor(model => model.Stakeholder, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                &nbsp;
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.Label("Sample Selection", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(model => model.Sample_Selection, ViewData["SampleSelection"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control" } })
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.Label("Expiry Date", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.ExpiryDate, "{0:yyyy-MM-dd}", new { htmlAttributes = new { @class = "form-control", @type = "date" } })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                &nbsp;
+            </div>
+            <div class="row">
+
+                <div class="col-md-3" id="divBackToCampaignList">
+                    @if (!CommonHelper.ThisUserSession.NewCampaign)
+                    {
+                        <a id="aLinkToSearchPage" href="javascript:navigateBackToCampaignList()"> Back to Campaign List</a>
+                    }
+                </div>
+                <div class="col-md-8"></div>
+                <div class="col-md-1">
+                    <div class="form-group">
+                        <input type="submit" value="Next" class="btn btn-default btn-primary" id="btnNext" />
+                    </div>
+                </div>
+            </div>
+            <div>
+
+            </div>
+
+
+        </div>
+    </div>
+}

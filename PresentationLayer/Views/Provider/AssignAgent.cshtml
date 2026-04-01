@@ -1,0 +1,113 @@
+﻿
+@{
+    ViewBag.Title = "AssignAgent";
+    Layout = "~/Views/Shared/_Layout_Provider.cshtml";
+}
+
+<style>
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    input, select {
+        width: 180px;
+        padding: 6px 8px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        font-size: 14px;
+    }
+</style>
+<div class="d-flex justify-content-between align-items-center content-header">
+    <h4 class="fw-semibold text-dark">Re-Assign Agent</h4>
+</div>
+<hr />
+<div class="table-section">
+    <div class="d-flex align-items-sm-end gap-3">
+            <div class="form-group">
+                <label for="providerNPI" class="form-label">Provider NPI</label>
+                <input type="text" class="form-control-sm" id="providerNPI" placeholder="Enter NPI" required>
+            </div>
+            <div class="form-group">
+                <label for="userAgent" class="form-label">User Agent</label>
+                <select class="form-select-sm" id="userAgent" disabled>
+                    <option value="-1">Choose...</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <button type="button" id="submit" class="btn btn-sm provider-btn" style="margin-top: 20px;">Submit</button>
+            </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+
+        $('#providerNPI').change(function (e) {
+            e.preventDefault();
+            var npi = $('#providerNPI').val();
+            if (npi.length != 10 || !/^\d{10}$/.test(npi)) {
+                alert('NPI must be 10 digits long!');
+                return;
+            }
+
+
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GetUserAgents", "Provider")',
+                data: { providerNPI: npi },
+                success: function (response) {
+                    if (response.result == -1) {
+                        showToast(response.message, "success");
+                    } else {
+                        var i = 0;
+                        $.each(response, function (index, item) {
+                            $('#userAgent').append('<option value="' + item + '">' + item + '</option>');
+                            i++;
+                        });
+                        $('#userAgent').prop('disabled', false);
+                    }
+                },
+                error: function () {
+                    showToast('Error retrieving user agents.', "success");
+                }
+            });
+        });
+
+        $("#submit").click(function (e) {
+            if ($('#providerNPI').val() == '') {
+                alert('Provider NPI is required !');
+                return;
+            } else if ($('#userAgent option:selected').val() == '-1') {
+                alert('User Agent is required !');
+                return;
+            }
+
+            e.preventDefault();
+            $.ajax({
+            type: "POST",
+                url: '@Url.Action("SaveAssignAgent", "Provider")',
+                data: { providerNPI: $('#providerNPI').val(), userID: $('#userAgent option:selected').text() },
+                success: function (response) {
+                    debugger;
+                    if (response.result == 1) {
+                        showToast(response.message, "success");
+                        $('#userAgent').empty();
+                        $('#userAgent').append('<option value="-1">Choose...</option>');
+
+                        $('#userAgent').prop('disabled', true);
+                        $('#providerNPI').val('')
+                    } else {
+                        showToast(response.message, "danger");
+                        $('#userAgent').empty();
+                        $('#userAgent').append('<option value="-1">Choose...</option>');
+
+                        $('#userAgent').prop('disabled', true);
+                        $('#providerNPI').val('')
+                    }
+                }, error: function () {
+                    showToast('Error Updating user agents.', "error");
+                }
+            });
+        });
+    });
+</script>

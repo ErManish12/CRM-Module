@@ -1,0 +1,264 @@
+﻿@model CRM.Models.ProviderDetails
+
+@{
+    ViewBag.Title = "Provider Information";
+    Layout = "~/Views/Shared/_Layout_Provider.cshtml";
+}
+
+<style>
+    /* Section Styling */
+    section {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        overflow: hidden;
+    }
+
+        /* Section Header */
+        section h4 {
+            background-color: #cacccf;
+            color: black;
+            padding: 10px;
+            margin: 0;
+            font-size: 16px;
+        }
+
+    /* Row Styling */
+    .rowstyle {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 20px;
+        border-bottom: 1px solid #ddd;
+    }
+
+        .rowstyle:last-child {
+            border-bottom: none;
+        }
+
+        /* Column Styling */
+        .rowstyle div {
+            padding: 8px;
+            min-width: 150px;
+            font-size: 14px;
+        }
+
+            /* Label Styling */
+            .rowstyle div:nth-child(odd) {
+                display: block;
+                color: #333;
+                font-weight: bold;
+                margin-bottom: 5px;
+            }
+
+    /* Pending Status Styling */
+    .pending {
+        color: red;
+        font-weight: bold;
+    }
+
+    .datepicker {
+        font-size: 12px;
+    }
+
+    .sticky-bar {
+        position: sticky;
+        top: 69px;
+        background-color: #eff2f4;
+    }
+
+</style>
+
+<div class="d-flex justify-content-between align-items-center content-header sticky-bar">
+    <h4 class="fw-semibold text-dark mb-0">Provider Detail</h4>
+    <div class="d-flex justify-content-end gap-1">
+
+        <button class="btn btn-sm provider-btn" id="backBtn">Back To List</button>
+        <button class="btn btn-sm provider-btn" id="cancelProvider" disabled>Cancel</button>
+        <button class="btn btn-sm provider-btn" id="editProvider">Edit</button>
+    </div>
+</div>
+<hr />
+<div>
+    <section>
+        <h4>Provider Information</h4>
+        <div class="row rowstyle">
+            <div class="col-sm-2">Provider Name</div>
+            <div class="col-sm-2 providerName"></div>
+            <div class="col-sm-2">ProviderType</div>
+            <div class="col-sm-2 providerType"></div>
+            <div class="col-sm-2">Provider NPI</div>
+            <div class="col-sm-2"><span class="providerNPI" id="lblNPI"></span></div>
+            <div class="col-sm-2">Provider Contact</div>
+            <div class="col-sm-2 contact"></div>
+            <div class="col-sm-2">Provider Email</div>
+            <div class="col-sm-2 email"></div>
+            <div class="col-sm-2">Application Submit Date</div>
+            <div class="col-sm-2 submitDate"></div>
+            <div class="col-sm-2">Allocation Date</div>
+            <div class="col-sm-2 allocationDate"></div>
+            <div class="col-sm-2">Request Type</div>
+            <div class="col-sm-2 requestType"></div>
+            <div class="col-sm-2">Application Status</div>
+            <div class="col-sm-2">
+                <span class="applicationStatus" id="lblapplicationStatus"></span>
+                <select id="ApplicationStatus" name="ApplicationStatus" class="form-select-sm d-none" style="width:200px;">
+                    @foreach (var item in ViewBag.ApplicationStatusList as List<SelectListItem>)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+
+        </div>
+    </section>
+    <section>
+        <h4>PSV Check Status</h4>
+        <div class="row rowstyle">
+            <div class="col-sm-2">State Application</div>
+            <div class="col-sm-2">
+                <label class="stateApplication"></label>
+                <select id="StateApplication" name="StateApplication" class="form-select-sm d-none">
+                    @foreach (var item in ViewBag.PsvCheckStatusList as List<SelectListItem>)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-2">Submitted Document</div>
+            <div class="col-sm-2">
+                <label class="submittedDocument"></label>
+                <select id="SubmittedDocument" name="SubmittedDocument" class="form-select-sm d-none">
+                    @foreach (var item in ViewBag.PsvCheckStatusList as List<SelectListItem>)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-2">Already Cred In 24 Month</div>
+            <div class="col-sm-2">
+                <label class="alreadyCredIn24Month"></label>
+                <select id="AlreadyCredIn24Month" name="AlreadyCredIn24Month" class="form-select-sm d-none">
+                    @foreach (var item in ViewBag.PsvCheckStatusList as List<SelectListItem>)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-2">NPDB Check</div>
+            <div class="col-sm-2">
+                <label class="nPDBCheck"></label>
+                <select id="NPDBCheck" name="NPDBCheck" class="form-select-sm d-none">
+                    @foreach (var item in ViewBag.PsvCheckStatusList as List<SelectListItem>)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-2">Federal State OIG</div>
+            <div class="col-sm-2">
+                <label class="federalStateOIG"></label>
+                <select id="FederalStateOIG" name="FederalStateOIG" class="form-select-sm d-none">
+                    @foreach (var item in ViewBag.PsvCheckStatusList as List<SelectListItem>)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-2">SAM(System for Award Management)</div>
+            <div class="col-sm-2">
+                <label class="sAM"></label>
+                <select id="SAM" name="SAM" class="form-select-sm d-none">
+                    @foreach (var item in ViewBag.PsvCheckStatusList as List<SelectListItem>)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-2">State License Verification</div>
+            <div class="col-sm-2">
+                <label class="stateLicenseVerification"></label>
+                <select id="StateLicenseVerification" name="StateLicenseVerification" class="form-select-sm d-none">
+                    @foreach (var item in ViewBag.PsvCheckStatusList as List<SelectListItem>)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-2">DEA Registration</div>
+            <div class="col-sm-2">
+                <label class="dEARegistration"></label>
+                <select id="DEARegistration" name="DEARegistration" class="form-select-sm d-none">
+                    @foreach (var item in ViewBag.PsvCheckStatusList as List<SelectListItem>)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-2">Board Certification Verification</div>
+            <div class="col-sm-2">
+                <label class="boardCertificationVerification"></label>
+                <select id="BoardCertificationVerification" name="BoardCertificationVerification" class="form-select-sm d-none">
+                    @foreach (var item in ViewBag.PsvCheckStatusList as List<SelectListItem>)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-2">Education Verification</div>
+            <div class="col-sm-2">
+                <label class="educationVerification"></label>
+                <select id="EducationVerification" name="EducationVerification" class="form-select-sm d-none">
+                    @foreach (var item in ViewBag.PsvCheckStatusList as List<SelectListItem>)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-2">Medicare Opt-Out Query</div>
+            <div class="col-sm-2">
+                <label class="medicareOptOutQuery"></label>
+                <select id="MedicareOptOutQuery" name="MedicareOptOutQuery" class="form-select-sm d-none">
+                    @foreach (var item in ViewBag.PsvCheckStatusList as List<SelectListItem>)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+
+        </div>
+    </section>
+    <section>
+        <h4>Provider Connect for Missing Information / Documents</h4>
+        <div class="row rowstyle">
+            <div class="col-sm-2">Initial Request Date</div>
+            <div class="col-sm-2"><span id="InitialRequestDate"></span></div>
+            <div class="col-sm-2">FollowUp 1</div>
+            <div class="col-sm-2 followUp1">@Html.TextBoxFor(model => model.FollowUp1, new { @class = "date form-control d-none", @type = "text" })</div>
+            <div class="col-sm-2">FollowUp 2</div>
+            <div class="col-sm-2 followUp2">@Html.TextBoxFor(model => model.FollowUp2, new { @class = "date form-control d-none", @type = "text" })</div>
+            <div class="col-sm-2">FollowUp 3</div>
+            <div class="col-sm-2 followUp3">@Html.TextBoxFor(model => model.FollowUp3, new { @class = "date form-control d-none", @type = "text" })</div>
+            <div class="col-sm-2">Committee Submit Date</div>
+            <div class="col-sm-2"><label id="committeeSubmitDate"></label>@Html.TextBoxFor(model => model.CommitteeSubmitDate, new { @class = "date CommitteeSubmitDate form-select-sm d-none", @type = "text" })</div>
+            <div class="col-sm-2">Committee Decision Date</div>
+            <div class="col-sm-2"><label class="committeeDecisionDate"></label>@Html.TextBoxFor(model => model.CommitteeDecisionDate, new { @class = "form-control d-none", @type = "text" })</div>
+        </div>
+    </section>
+    <section>
+        <h4>Comment</h4>
+        <div class="row rowstyle">
+            <div class="col-sm-12" style="display:flex;">
+                <label class="comments"></label>
+                <textarea id="Comments" class="form-control d-none w-100" rows="3" style="max-width: none !important;"></textarea>
+            </div>
+        </div>
+    </section>
+</div>
+<script>
+    window.SessionData = {
+        userRole: '@Session["UserRole"].ToString()',
+        userRoles: '@CRM.Common.Constants.PROVIDER_USERAGENT',
+    };
+</script>
+<script src="~/Scripts/CRM/Provider/ProviderInfoEdit.js"></script>

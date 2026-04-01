@@ -1,0 +1,123 @@
+﻿@using CRM.Common;
+
+<!DOCTYPE html>
+<html>
+<head>
+    @*<link rel="icon" href="~/Image/FaviconIcon.PNG" type='image/x-icon'>*@
+    <link rel="icon" type="image/png" href="~/Content/Images/crm_thumbnail.png" />
+    <meta charset="utf-8">
+    @*<meta http-equiv="X-UA-Compatible" content="IE=edge">*@
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @*@Scripts.Render("~/bundles/chosen")*@
+    @Scripts.Render("~/bundles/bootstrap")
+    <style>
+        li-style-custom {
+            padding: 0px 0px 20px 5px;
+        }
+    </style>
+</head>
+<body style="padding: 10px">
+    <div style="width: 99%">
+        <header>
+            @*<div>*@
+            <div class="row">
+                <div class="col-md-2">
+                    <div class="logo">
+                        <a href="/Login/Index">
+                            <img src="~/Content/Images/crm_thumbnail.png" width="80" height="70" />
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-10" style="text-align: right; padding-top: 5px;">
+                    <img src="~/Content/Images/User_Transparent.png" width="30" height="30" />
+                    @if (CRM.UI.Helpers.CommonHelper.ThisUserSession != null)
+                    {
+                        <span style="display: inline-block; padding-left: 6px; margin: 3% 0% 0% 0%">@CRM.UI.Helpers.CommonHelper.ThisUserSession.LoginDetails.User.FullName</span>
+                    }<a class="text-secondary ms-2" href="~/Login/Logout">Logout</a>
+                </div>
+            </div>
+        </header>
+        <hr />
+        <div>
+            <div class="row">
+                <div class="col-md-2" style="" id="leftSideMenu">
+                    <div class="wrapper bg-light border rounded-3" style="padding: 10px 5px 0px 5px; width: 100%;">
+                        @if (CRM.UI.Helpers.CommonHelper.UserModule != null)
+                        {
+                            <h4 style="text-align: center">@Convert.ToString(CRM.UI.Helpers.CommonHelper.UserModule)</h4>
+                        }
+                        <div class="menu" style="padding: 10px 10px 10px 10px; width: 100%; height: 100%">
+                            <ul class="list-group list-group-flush" id="ulCrmFlow">
+                                @if (CRM.UI.Helpers.CommonHelper.ThisUserSession.SessionMode != "Edit")
+                                {
+                                    if (CRM.UI.Helpers.CommonHelper.ThisUserSession != null)
+                                    {
+                                        if (CRM.UI.Helpers.CommonHelper.ThisUserSession.SessionMode == "CampaignSearch" ||
+                                            CRM.UI.Helpers.CommonHelper.ThisUserSession.SessionMode == "CampaignAdd")
+                                        {
+                                            <li class="list-group-item" id="liSearch"><span>Campaign Search</span></li>
+                                            <li class="list-group-item" id="liBasicDetails">Basic Details</li>
+                                            <li class="list-group-item" id="liFilterCriteria">Filter Criteria</li>
+                                            <li class="list-group-item" id="liCampaignResults">Campaign Results</li>
+                                        }
+                                        else
+                                        {
+                                            <li class="list-group-item" id="liCustomer"><span>Customer</span></li>
+                                            <li class="list-group-item" id="liLead">Lead</li>
+                                            <li class="list-group-item" id="liInteraction">Interaction</li>
+                                            <li class="list-group-item" id="liCallback">Callback</li>
+                                            <li class="list-group-item" id="liQuotation">Quotation</li>
+                                            <li class="list-group-item" id="liEnrollment">Enrollment</li>
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    <li class="list-group-item" id="liCustomerSearch">
+                                        <a href="/CustomerDetails/Search?sentFromLanding=true&module=Manage%20Data&mode=Edit">Customer Search</a>
+                                    </li>
+                                    <li class="list-group-item" id="liLeadSearch">
+                                        <a href="/CustomerLeads/Search?sentFromLanding=true&module=Manage%20Data&mode=Edit">Lead Search</a>
+                                    </li>
+                                    <li class="list-group-item" id="liInteractionSearch">
+                                        <a href="/CallInteractions/Search?sentFromLanding=true&module=Manage%20Data&mode=Edit">Interaction Search</a>
+                                    </li>
+                                    <li class="list-group-item" id="liCallbackSearch">
+                                        <a href="/ScheduledCallbacks/Search?sentFromLanding=true&module=Manage%20Data&mode=Edit">Callback Search</a>
+                                    </li>
+                                    @*<li class="list-group-item" id="liQuotation">Quotation</li>
+            <li class="list-group-item" id="liEnrollment">Enrollment</li>*@
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                @*<span class="glyphicon glyphicon-cog"></span>Admin <b class="caret"></b>*@
+                <div class="col-md-10" style="" id="pageContent">
+                    <div class="content">
+                        @RenderBody()
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+        <hr />
+        <footer>
+            <div>
+                <p class="copyright text-center">
+                    ©
+                    <script>
+                        document.write(new Date().getFullYear())
+                    </script>
+                    EXL. All Rights Reserved.
+                </p>
+            </div>
+        </footer>
+        @*<div class="clearfix"></div>*@
+    </div>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

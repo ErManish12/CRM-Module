@@ -1,0 +1,84 @@
+﻿
+@{
+    ViewBag.Title = "Search";
+}
+<title>CRM - Leads</title>
+<link href="~/Content/chosen.min.css" rel="stylesheet" />
+<script src="~/Scripts/chosen.jquery.min.js"></script>
+<link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/CRM/CustomerLeads/SearchLeads.js"></script>
+
+<h2>Customer Leads - Search</h2>
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "formCustLead_Search" }))
+{
+    <div class="container bg-light border rounded-3" title="Search">
+        <div style="text-decoration: underline; margin: 10px">Choose a Filter Criteria</div>
+        <div class="container" style="padding-top: 10px; padding-bottom: 10px">
+            <div class="row">
+                <div class="col-md-auto">
+                    <div class="row">
+                        <div class="col-md-auto">
+                            @Html.DropDownList("SearchField1", ViewData["SearchParam1"] as List<SelectListItem>, null, htmlAttributes: new { @class = "drpdwn", @id = "SearchField1" })
+                        </div>
+                        @*<div class="col-md-auto">
+                                @Html.TextBox("SearchField1Value", null, htmlAttributes: new { @placeholder = "Value", @id = "SearchField1Value" })
+                            </div>*@
+                    </div>
+                </div>
+                <div class="col-md-auto">OR</div>
+                <div class="col-md-auto">
+                    <div class="row" id="SearchParams2">
+                        <div class="col-md-auto">
+                            @Html.TextBox("FirstName", null, htmlAttributes: new { @placeholder = "First Name", @id = ViewData["FirstNameCode"] })
+                        </div>
+                        <div class="col-md-auto">
+                            @Html.TextBox("LastName", null, htmlAttributes: new { @placeholder = "Last Name", @id = ViewData["LastNameCode"] })
+                        </div>
+                        <div class="col-md-auto">
+                            <input type="text" placeholder="Date of Birth" autocomplete="off" id="@ViewData["DOB_Code"]" onfocus="(this.type='date')" onfocusout="(this.type='text')" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="padding-top: 15px">
+                <div class="col-md-5" style="text-align: right">
+                    <input type="submit" value="Search" id="btnSearch" class="btn btn-primary btn-sm" />
+                </div>
+                <div class="col-md-5" style="text-align: left">
+                    <input type="button" value="Reset" id="btnReset" class="btn btn-secondary btn-sm" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+        &nbsp;
+    </div>
+    <div class="container bg-light border rounded-3" title="CustomerLeadsData" id="divSearchData">
+        <div style="text-decoration: underline; margin: 10px">Search results for Customer Lead(s)</div>
+        <div class="container" style="padding-top: 10px; padding-bottom: 10px">
+            <table class="table" id="tblCustomerLeads">
+            </table>
+        </div>
+    </div>
+
+    @*<div class="container" title="CustomerLeadsData_2" id="divCustomerLeadsData">
+            Search results for last 5 Customer-Leads(s) (Open/Closed)
+            <div class="container" style="border: solid 1px; padding-top: 10px; padding-bottom: 10px">
+                <table class="table" id="tblCustomerLeads">
+                </table>
+            </div>
+        </div>*@
+
+    <div class="container" id="divCreateNew">
+        Search results
+        <div class="container" style="border: solid 1px; padding-top: 10px; padding-bottom: 10px; text-align: center">
+            No records found.
+            <p>
+                @Html.ActionLink("Create New", "Add", null, new { id = "lnkLead" })
+                @*<a id="lnkLead">Create New</a>*@
+            </p>
+        </div>
+    </div>
+
+}

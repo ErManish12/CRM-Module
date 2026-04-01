@@ -1,0 +1,122 @@
+﻿@model CRM.Models.CustomerDetails
+@{
+    ViewBag.Title = "Campaign Details";
+    //Layout = "~/Views/Shared/_Layout_Campaign.cshtml";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<title>CRM - Campaign Details</title>
+<link href="~/Content/chosen.min.css" rel="stylesheet" />
+<script src="~/Scripts/chosen.jquery.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/CRM/Campaign/CampaignDetails.js"></script>
+<h2>Campaign Details</h2>
+<hr />
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "formCampaignDetail" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="container bg-light border rounded-3" title="Search">
+        @*<div style="text-decoration: underline; margin: 10px">Enter Campaign Details</div>*@
+        <div class="container" style="padding-top: 10px; padding-bottom: 10px">
+            <div class="row">
+                &nbsp;
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.Label("Campaign Name", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+
+                            @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control", @readonly = "true" } })
+                            @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.Label("Campaign Type", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(model => model.Gender, ViewData["CampaignType"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control" } })
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.Label("Waves", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(model => model.Gender, ViewData["Waves"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control" } })
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                &nbsp;
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.Label("Start Date", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">                            
+                            @Html.EditorFor(model => model.DOB, "{0:yyyy-MM-dd}", new { htmlAttributes = new { @class = "form-control", @type = "date" } })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.Label("Project Owner", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+
+                            @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control", @readonly = "true" } })
+                            @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.Label("Stakeholders", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+
+                            @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control", @readonly = "true" } })
+                            @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                &nbsp;
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.Label("Sample Selection", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(model => model.Gender, ViewData["SampleSelection"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control" } })
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                &nbsp;
+            </div>
+            <div class="row">
+                <div class="col-md-11"></div>
+                <div class="col-md-1">
+                    <div class="form-group">
+                        <input type="submit" value="Next" class="btn btn-default btn-primary" id="btnNext" />
+                    </div>
+                </div>
+            </div>
+            <div>
+
+            </div>
+
+
+        </div>
+    </div>
+}
+

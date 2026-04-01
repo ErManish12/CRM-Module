@@ -1,0 +1,174 @@
+﻿@model CRM.Models.Sales
+
+@{
+    ViewBag.Title = "View";
+}
+<title>CRM - Confirm &amp; Submit</title>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/CRM/Sales/ManageDetailToSubmit.js"></script>
+<style type="text/css">
+    form .error {
+        color: #ff0001;
+    }
+</style>
+<h2>Confirm and Submit</h2>
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "formSales_Manage" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="container bg-light border rounded-3">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CustomerFullName, htmlAttributes: new { @class = "control-label col-md-6" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.CustomerFullName, new { htmlAttributes = new { @class = "form-control", @disabled = "true" } })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CustomerAddressZip, htmlAttributes: new { @class = "control-label col-md-8" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.CustomerAddressZip, new { htmlAttributes = new { @class = "form-control", @disabled = "true" } })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            &nbsp;
+        </div>
+        <div class="row">
+            @*<div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.LocationSpecified_Options, htmlAttributes: new { @class = "control-label col-md-4" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.LocationSpecified_Options, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.LocationSpecified_Options, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>*@
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PlanType, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.PlanType, new { htmlAttributes = new { @class = "form-control", @disabled = "true" } })
+                        @Html.ValidationMessageFor(model => model.PlanType, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PBPNumber, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.PBPNumber, new { htmlAttributes = new { @class = "form-control", @disabled = "true" } })
+                        @Html.ValidationMessageFor(model => model.PBPNumber, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ContractNumber, htmlAttributes: new { @class = "control-label col-md-6" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.ContractNumber, new { htmlAttributes = new { @class = "form-control", @disabled = "true" } })
+                        @Html.ValidationMessageFor(model => model.ContractNumber, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            &nbsp;
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Carrier, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Carrier, new { htmlAttributes = new { @class = "form-control", @disabled = "true" } })
+                        @Html.ValidationMessageFor(model => model.Carrier, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.HICN_MBI, htmlAttributes: new { @class = "control-label col-md-8" })
+                    <div class="col-md-10">
+                        @if (string.IsNullOrEmpty(Model.HICN_MBI))
+                        {
+                            @Html.EditorFor(model => model.HICN_MBI, new { htmlAttributes = new { @class = "form-control" } })
+                        }
+                        else
+                        {
+                            @Html.EditorFor(model => model.HICN_MBI, new { htmlAttributes = new { @class = "form-control", @disabled = "true" } })
+                        }
+                        @Html.ValidationMessageFor(model => model.HICN_MBI, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ConfirmationNumber, htmlAttributes: new { @class = "control-label col-md-6" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.ConfirmationNumber, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.ConfirmationNumber, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            &nbsp;
+        </div>
+        @*<div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.SubmitStatus, htmlAttributes: new { @class = "control-label col-md-4" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.SubmitStatus, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.SubmitStatus, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.IssueStatus, htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.IssueStatus, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.IssueStatus, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+        @*<div class="row">
+                &nbsp;
+            </div>*@
+    </div>
+    <hr />
+    <div class="container">
+        <div class="form-group">
+            <div class="row">
+                <!--<div class="col-md-1">
+                <input type="submit" value="Save" class="btn btn-default btn-primary" id="btnSubmit" />
+            </div>
+            <div class="col-md-1">
+                <input type="button" value="Reset" class="btn btn-secondary" id="btnReset" />
+            </div>
+            <div class="col-md-2" style="vertical-align: middle">-->
+                @*@Html.ActionLink("Back to List", "Search", "CustomerDetails")*@
+                <!--</div>-->
+                @if (CRM.UI.Helpers.CommonHelper.ThisUserSession.SessionMode != "new")
+                {
+                    <div class="col-md-1" style="text-align: center">
+                        @Html.ActionLink("< Back to Customer List", "Search", "CustomerDetails")
+                    </div>
+                }
+                @*<div class="col-md-1">
+                    <input type="button" value="Reset" class="btn btn-secondary" id="btnReset" />
+                </div>*@
+                <div class="col-md-1">
+                    <input type="submit" value="Submit" class="btn btn-default btn-primary" id="btnSubmit" />
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,96 @@
+﻿
+@{
+    ViewBag.Title = "Search";
+}
+<title>CRM - Callbacks</title>
+<link href="~/Content/chosen.min.css" rel="stylesheet" />
+<script src="~/Scripts/chosen.jquery.min.js"></script>
+<link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/CRM/ScheduledCallbacks/SearchCallbacks.js"></script>
+
+<style type="text/css">
+    .svg-icon.search-icon {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        /* On hover: blue strokes */
+        /*&:focus, &:hover {
+            .search-path {
+                stroke: #299ecc;
+            }
+
+        }*/
+        /* On click: thicker black strokes  */
+        /*&:active {
+        .search-path
+
+    {
+        stroke: #111516;
+        stroke-width: 2px;
+    }
+
+    }*/
+    }
+</style>
+
+<h2>Scheduled Callback - Search</h2>
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "formScheduledCallback_Search" }))
+{
+    <div class="container bg-light border rounded-3" title="Search" id="divCallbackSearchFields">
+        <div style="text-decoration: underline; margin: 10px">Choose a filter criteria</div>
+        <div class="container" style="padding-top: 10px; padding-bottom: 10px">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="row" id="SearchParams1">
+                        <div class="col-md-auto">
+                            <input type="text" placeholder="Callback-Date From" autocomplete="off" id="@ViewData["CallbackDateFrom"]" onfocus="(this.type='date')" onfocusout="(this.type='text')" />
+                            @*@Html.TextBox("CallbackDate_From", null, htmlAttributes: new { @placeholder = "CallbackDate From", @id = ViewData["CallbackDateFrom"] })*@
+                        </div>
+                        <div class="col-md-auto">
+                            <input type="text" placeholder="Callback-Date To" autocomplete="off" id="@ViewData["CallbackDateTo"]" onfocus="(this.type='date')" onfocusout="(this.type='text')" />
+                            @*@Html.TextBox("CallbackDate_To", null, htmlAttributes: new { @placeholder = "CallbackDate To", @id = ViewData["CallbackDateTo"] })*@
+                        </div>
+                        <div class="col-md-3">
+                            @Html.DropDownList("CaseStatusCode", ViewData["CaseStatusCodes"] as List<SelectListItem>, null, htmlAttributes: new { @class = "drpdwn", @id = "CaseStatusCode", @disabled = true })
+                            @*@Html.TextBox("CallbackDate_To", null, htmlAttributes: new { @placeholder = "CallbackDate To", @id = ViewData["CallbackDateTo"] })*@
+                        </div>
+                        <div class="col-md-3">
+                            @Html.DropDownList("AgentList", ViewData["AgentList"] as List<SelectListItem>, null, htmlAttributes: new { @class = "drpdwn", @id = "AgentList", @disabled = true })
+                            @*@Html.TextBox("CallbackDate_To", null, htmlAttributes: new { @placeholder = "CallbackDate To", @id = ViewData["CallbackDateTo"] })*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="padding-top: 15px">
+                <div class="col-md-5" style="text-align: right">
+                    <input type="submit" value="Search" id="btnSearch" class="btn btn-primary btn-sm" />
+                </div>
+                <div class="col-md-5" style="text-align: left">
+                    <input type="button" value="Reset" id="btnReset" class="btn btn-secondary btn-sm" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+        &nbsp;
+    </div>
+    <div class="container bg-light border rounded-3" title="" id="divScheduledCallbackSearchData">
+        <div style="text-decoration: underline; margin: 10px">Search results for Callback(s)</div>
+        <div class="container" style="padding-top: 10px; padding-bottom: 10px">
+            <table class="table" id="tblScheduledCallbackDetails">
+            </table>
+        </div>
+    </div>
+
+    @*<div class="container" id="divCreateNew">
+            Search results
+            <div class="container" style="border: solid 1px; padding-top: 10px; padding-bottom: 10px; text-align: center">
+                No records found.
+                <p>
+                    @Html.ActionLink("Create New", "Add")
+                </p>
+            </div>
+        </div>*@
+}

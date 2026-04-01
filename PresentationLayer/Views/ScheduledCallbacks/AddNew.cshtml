@@ -1,0 +1,153 @@
+﻿@model CRM.Models.CallbackPrerequisite
+
+@{
+    ViewBag.Title = "Prerequisite for Callback";
+}
+
+<title>CRM - Callback Pre-requisites</title>
+<link href="~/Content/chosen.min.css" rel="stylesheet" />
+<script src="~/Scripts/chosen.jquery.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/CRM/ScheduledCallbacks/AddPrerequisites.js"></script>
+<style>
+    .col-md-8 {
+        flex: 0 0 auto;
+        width: 66.66666667%;
+    }
+
+    .dropDownFont {
+        font-weight: 600;
+    }
+
+    form .error {
+        color: #ff0001;
+    }
+</style>
+
+<h2>Scheduled Callback - Prerequisites</h2>
+<hr />
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "formScheduledCallbacks_Prerequisites" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="container bg-light border rounded-3">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CustDetail_ID, htmlAttributes: new { @class = "control-label col-md-6" })
+                    @*Customer*@
+                    <div class="col-md-10">
+                        @*@Html.DropDownListFor(model => model.CustDetail_ID, ViewData["CustomerList"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control" } })*@
+                        @*@Html.DropDownListFor(model => model.CustDetail_ID, null, new { htmlAttributes = new { @class = "form-control" } })*@
+                        <select id='CustDetail_ID'>
+                            <option> </option>
+                        </select>
+                        @Html.ValidationMessageFor(model => model.CustDetail_ID, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            &nbsp;
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CustomerName, htmlAttributes: new { @class = "control-label col-md-6" })
+                    @*Customer*@
+                    <div class="col-md-10">
+                        @*@Html.DropDownListFor(model => model.CustDetail_ID, ViewData["CustomerList"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control" } })*@
+                        @*@Html.DropDownListFor(model => model.CustDetail_ID, null, new { htmlAttributes = new { @class = "form-control" } })*@
+                        @Html.EditorFor(model => model.CustomerName, new { htmlAttributes = new { @class = "form-control", @disabled = "true" } })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CustomerPhone, htmlAttributes: new { @class = "control-label col-md-6" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.CustomerPhone, new { htmlAttributes = new { @class = "form-control", @disabled = "true" } })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CustomerAddressZip, htmlAttributes: new { @class = "control-label col-md-8" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.CustomerAddressZip, new { htmlAttributes = new { @class = "form-control", @disabled = "true" } })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            &nbsp;
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Campaign_ID, htmlAttributes: new { @class = "control-label col-md-6" })
+                    <div class="col-md-10">
+                        @*@Html.DropDownListFor(model => model.Source_TFN, ViewData["CampaignList"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control" } })*@
+                        @*@Html.EditorFor(model => model.Source_TFN, new { htmlAttributes = new { @class = "form-control" } })*@
+                        <select id='Campaign_ID'>
+                            <option> </option>
+                        </select>
+                        @Html.ValidationMessageFor(model => model.Campaign_ID, "", new { @class = "text-danger" })
+                        @Html.HiddenFor(model => model.IsNewLead, htmlAttributes: new { @id="hdnIsNewLead" })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            &nbsp;
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PlanID, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-10">
+                        @*@Html.DropDownListFor(model => model.PlanID, ViewData["PlanMaster"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control" } })*@
+                        @*@Html.EditorFor(model => model.PlanID, new { htmlAttributes = new { @class = "form-control" } })*@
+                        <select id='PlanID'>
+                            <option> </option>
+                        </select>
+                        @Html.ValidationMessageFor(model => model.PlanID, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            &nbsp;
+        </div>
+    </div>
+    <hr />
+    <div class="container">
+        <div class="row">
+            <div class="form-group">
+                <div class="row">
+                    @*@if (CRM.UI.Helpers.CommonHelper.ThisUserSession.SessionMode != "new")
+                        {
+                            <div class="col-md-2" style="vertical-align: middle">
+                                @Html.ActionLink("Back to List", "Search")
+                            </div>
+                        }*@
+                    <div class="col-md-1">
+                        <input type="button" value="Reset" class="btn btn-secondary" id="btnReset" />
+                    </div>
+                    <div class="col-md-1">
+                        @*@if (CRM.UI.Helpers.CommonHelper.ThisUserSession.SessionMode != "new")
+                            {
+                                <input type="submit" value="Save" class="btn btn-default btn-primary" id="btnSubmit" />
+                            }
+                            else
+                            {
+                                <input type="submit" value="Next" class="btn btn-default btn-primary" id="btnNext" />
+                            }*@
+                        <input type="button" value="Next" class="btn btn-default btn-primary" id="btnNext" />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+}

@@ -1,0 +1,72 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>CRM - Login &amp; Flow</title>
+    <link rel="icon" type="image/png" href="~/Content/Images/crm_thumbnail.png" />
+    @*<link rel="stylesheet" href="~/Scripts/font-awesome.css">*@
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @*@Scripts.Render("~/bundles/chosen")*@
+    @Scripts.Render("~/bundles/bootstrap")
+    @*@Scripts.Render("~/bundles/Popper")
+        @Scripts.Render("~/bundles/Select2")*@
+
+    <link href="~/Content/Styles/loginPage.css" rel="stylesheet" />
+    <!-- Toastr CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+
+    <!-- jQuery (required for Toastr) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Toastr JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+</head>
+<body>
+    <div class="login-wrapper">
+        <!-- Left Side Image -->
+        <div class="login-image">
+            <img src="~/Content/Images/crm_thumbnail.png" alt="CRM" style="max-width: 80%; height: auto;" />
+        </div>
+
+        <!-- Right Side Login Form -->
+        <div class="login-form">
+            <div class="text-center">
+                <div class="logo-text">
+                    <img src="~/Content/Images/exl_logo_rgb_orange_pos_94.png" alt="EXL" style="max-width: 100%; height: auto;" />
+                </div>
+                <h3>Login Credential</h3>
+            </div>
+            <form method="post" asp-action="Index" asp-controller="Login" style="max-width: 100%; width: 100%;">
+                <div class="mb-3">
+                    <input type="text" id="UserId" name="UserId" class="form-control" onchange="GetRoles()"  placeholder="Username" required />
+                </div>
+                <div class="mb-3">
+                    <input type="password" id="Password" name="Password" class="form-control" placeholder="Password" required />
+                </div>
+                <div class="mb-3" id="roleGroup" style="display:none;">
+                    <select name="SelectedRole" class="form-select" id="roleDropdown"></select>
+                </div>
+                <input type="hidden" name="SelectedRole" id="hiddenRole" />
+                <div class="mb-3">
+                    <button type="submit" class="btn-login">LOGIN</button>
+                </div>
+
+                @*<div class="login-footer">
+                    Forgot <a href="#">Username</a> / <a href="/Account/ForgotPassword">Password?</a><br />
+                    <a href="#">Create Your Account</a>
+                </div>*@
+            </form>
+        </div>
+    </div>
+    <script src="~/Scripts/CRM/Login/ManageUserLogin.js"></script>
+</body>
+</html>

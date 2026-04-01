@@ -1,0 +1,198 @@
+﻿@using System.Linq;
+@using CRM.Common;
+
+@{
+    ViewBag.Title = "QA Allocation";
+    Layout = "~/Views/Shared/_Layout_Provider.cshtml";
+}
+<link href="~/Content/Styles/dashboard.css" rel="stylesheet" />
+<style>
+    .table-Style thead tr {
+        background-color: #005071;
+        color: #fff;
+        height: 40px;
+        text-align: center;
+    }
+
+    .table-Style tbody tr {
+        height: 40px;
+        text-align: left;
+    }
+
+        .table-Style tbody tr td {
+            padding: 0 10px;
+        }
+
+            .table-Style tbody tr td i {
+                color: var(--primary-orange)
+            }
+
+    .qa-dropdown {
+        font-size: 13px;
+        padding: 4px 10px;
+    }
+
+    .pagination-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+        flex-wrap: wrap;
+        font-size: 14px;
+    }
+
+    .form-label {
+        margin-bottom: 0px;
+        font-size: 13px;
+    }
+
+    .form-label i {
+        font-size: 10px;
+    }
+</style>
+
+<div class="d-flex justify-content-between align-items-center content-header">
+    <h4 class="fw-semibold text-dark">QA Allocation</h4>
+</div>
+<hr />
+<div class="table-section">
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="navitem" role="presentation">
+            <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home"
+                    type="button" role="tab" aria-controls="home" aria-selected="true">
+                UnAssigned
+            </button>
+        </li>
+        <li class="navitem" role="presentation">
+            <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile"
+                    type="button" role="tab" aria-controls="profile" aria-selected="false">
+                Assigned
+            </button>
+        </li>
+        <div class="d-flex gap-2 ms-auto upload-box">
+            <input type="file" class="form-control form-control-sm d-inline-block" id="formFileSm">
+            <button type="button" id="uploadBtn" class="btn btn-sm provider-btn">Upload</button>
+        </div>
+    </ul>
+    <div class="tab-content" id="myTabContent">
+        <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+            <div class="toolbar-container">
+                <div class="toolbar-left">
+                    <div>
+                        <label for="filterType" class="form-label"></label>
+                        <button class="form-control provider-btn" onclick="exportExcel()">Export Excel</button>
+                    </div>
+                    <div>
+                        <label for="filterType" class="form-label">Provider Type <i class="fa fa-filter" aria-hidden="true"></i></label>
+                        <select id="filterType" class="form-select" onchange="filterTable()">
+                            <option value="">All</option>
+                            @foreach (var type in ViewBag.providerTypes as Dictionary<int, string>)
+                            {
+                                <option value="@type.Key">@type.Value</option>
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filterStatus" class="form-label">Application Status <i class="fa fa-filter" aria-hidden="true"></i></label>
+                        <select id="filterStatus" class="form-select" onchange="filterTable()">
+                            <option value="">All</option>
+                            @foreach (var type in ViewBag.appStatuses as Dictionary<int, string>)
+                            {
+                                <option value="@type.Key">@type.Value</option>
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filterUser" class="form-label">User Agent <i class="fa fa-filter" aria-hidden="true"></i></label>
+                        <select id="filterUser" class="form-select" onchange="filterTable()">
+                            <option value="">All</option>
+                            @foreach (var type in ViewBag.qaUsers as Dictionary<int, string>)
+                            {
+                                <option value="@type.Key">@type.Value</option>
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label for="searchDate" class="form-label">Application Submit Date <i class="fa fa-filter" aria-hidden="true"></i></label>
+                        <input type="text" id="searchDate" class="form-control appSubmitDate">
+                    </div>
+                </div>
+                <div class="form-group toolbar-right">
+                    <div>
+                        <label for="filterType" class="form-label"></label>
+                        <button class="form-control provider-btn" onclick="SaveSelectedAssignQA()">Allocate QA</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-wrapper" width="100%">
+                <table id="providerData" class="table-bordered display nowrap table-Style" style="width:100%; font-size:12px;">
+                    <thead style="text-align: center;">
+                        <tr>
+                            <th></th>
+                            <th>Provider Name</th>
+                            <th>Provider NPI</th>
+                            <th>Provider Type</th>
+                            <th>Application Status</th>
+                            <th>Application Submit Date</th>
+                            <th>Agent ID</th>
+                            <th>Auditor ID</th>
+                        </tr>
+                    </thead>
+                    <tbody style="text-align:center; background-color: white;">
+                    </tbody>
+                </table>
+                <div class="pagination-wrapper">
+                    <div id="entryRange">
+                    </div>
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination" id="paginationNav">
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                            <li class="page-item ">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+            <div class="table-wrapper" width="100%">
+                <table id="providerCompleteData" class="table-bordered display nowrap table-Style" style="width:100%; font-size:12px;">
+                    <thead style="text-align: center;">
+                        <tr>
+                            <th>Provider Name</th>
+                            <th>Provider NPI</th>
+                            <th>Provider Type</th>
+                            <th>Application Status</th>
+                            <th>Application Submit Date</th>
+                            <th>Agent ID</th>
+                            <th>Auditor ID</th>
+                            <th>Status</th>
+                            <th>Audit Assigned Date</th>
+                            <th>Audit Completed Date</th>
+                        </tr>
+                    </thead>
+                    <tbody style="text-align: center; background-color: white;">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    window.SessionData = {
+    userRole: '@Session["UserId"].ToString()'
+};
+</script>
+<script src="~/Scripts/CRM/Provider/QADashboard.js"></script>
+

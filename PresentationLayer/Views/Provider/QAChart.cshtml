@@ -1,0 +1,129 @@
+﻿
+@{
+    ViewBag.Title = "QAChart";
+    Layout = "~/Views/Shared/_Layout_Provider.cshtml";
+}
+<style>
+    .canvasStyle {
+        width: 100%;
+        background-color: white;
+        border: 1px solid #d5d1d1 !important;
+        border-radius: 5px;
+        height: 420px !important;
+    }
+
+    section {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        overflow: hidden;
+    }
+
+    .rowstyle {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 20px;
+        border-bottom: 1px solid #ddd;
+    }
+</style>
+
+<link href="~/Content/Styles/ChartStyle.css" rel="stylesheet" />
+
+<div class="d-flex justify-content-between align-items-center content-header">
+    <h4 class="fw-semibold text-dark">Auditor Chart</h4>
+</div>
+<hr />
+<div class="date-panel">
+    Select Date Range (filter by Completed Date): <input type="text" id="dateRange" placeholder="Select date range..." />
+    <button id="showreport" class=" btn btn-md provider-btn">Run Report</button>
+</div>
+<div class="dashboard-container">
+    <div class="dashboard-card">
+        <div class="card-content donut-card">
+            <h5>Assign Task</h5>
+            <div class="total-label" id="auditTotal"></div>
+            <canvas id="dougnutChart"></canvas>
+        </div>
+    </div>
+    <div class="dashboard-card bar-card">
+        <div class="card-content">
+            <h5>Daily Error Trends</h5>
+            <div class="total-label" id="errorCountTotal"></div>
+            <canvas id="auditErroCountBarChart"></canvas>
+        </div>
+    </div>
+</div>
+<div class="dashboard-container">
+    <div class="dashboard-card error-card">
+        <div class="card-content">
+            <h5>Error Category</h5>
+            <div class="total-label" id="errorCategoryTotal"></div>
+            <canvas id="auditErroCategoryBarChart"></canvas>
+        </div>
+    </div>
+    <div class="dashboard-card">
+        <div class="card-content">
+            <h5>Quality (DPO)</h5>
+            @*<div class="total-label" id="auditorTotal"></div>*@
+            <canvas id="auditErroPercentageBarChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    let myDougnutChart, TATChart;
+    let errorCategoryBarChart, erroPerBarChart, errrCountBarChart;
+    $(document).ready(function () {
+        $.fn.dataTable.ext.search.push(
+            function (settings, data, dataIndex) {
+                var min = $('#dateRange').data('daterangepicker')?.startDate;
+                var max = $('#dateRange').data('daterangepicker')?.endDate;
+                var date = moment(data[1], 'YYYY-MM-DD'); // Assuming date is in 2nd column (index 1)
+
+                if (!min || !max) return true;
+                return date.isBetween(min, max, null, '[]'); // Inclusive
+            }
+        );
+
+        const dateRange = getOneMonthRange();
+
+        $('#dateRange').val(dateRange.from + ' to ' + dateRange.to);
+        auditDougnutChart(dateRange.from, dateRange.to);
+
+        // Initialize Date Range Picker
+        $('#dateRange').daterangepicker({
+            autoUpdateInput: false,
+            minDate: moment().subtract(1, 'years'),
+            maxDate: moment(),
+            opens: 'center',   // or 'left' / 'right' based on layout
+            drops: 'down',
+            locale: {
+                cancelLabel: 'Clear'
+            }
+        });
+
+        $('#dateRange').on('apply.daterangepicker', function (ev, picker) {
+            $(this).val(picker.startDate.format('DD-MM-YYYY') + ' to ' + picker.endDate.format('DD-MM-YYYY'));
+        });
+
+        $('#dateRange').on('cancel.daterangepicker', function (ev, picker) {
+            $(this).val('');
+        });
+
+        $('#showreport').click(function () {
+            event.preventDefault();
+
+            var dateStr = $('#dateRange').val();
+
+            if (dateStr === '') {
+                alert("Please select Date Range!");
+                return;
+            }
+            const [fromDate, toDate] = dateStr.split("to").map(str => str.trim());
+
+            auditDougnutChart(fromDate, toDate);
+        })
+    });
+</script>
+<script src="~/Scripts/CRM/Provider/Chart.js"></script>

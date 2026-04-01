@@ -1,0 +1,117 @@
+﻿
+h2 {
+    margin-bottom: 4px;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.section {
+    margin-bottom: 48px;
+}
+
+.grid {
+    display: grid;
+    gap: 20px;
+}
+
+.grid-4 {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.grid-5 {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.card {
+    color: var(--card-text);
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.40);
+    transition: transform 0.2s ease;
+}
+
+    .card:hover {
+        transform: scale(1.03);
+    }
+
+    .card h3 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: bold;
+    }
+
+    .card .count {
+        margin-top: 10px;
+        font-size: 1.2rem;
+        font-weight: initial;
+    }
+
+.small-text {
+    font-size: 0.9rem;
+    margin-top: 6px;
+    font-weight: initial;
+}
+
+/* Section Colors */
+.section-app .card, .section-psv .card, .section-missing .card, .section-inflow card {
+    background: #fff;
+    color: #FB4E0B;
+    font-weight: lighter;
+}
+
+.section-app a, .section-psv a, .section-missing a {
+    text-decoration: none;
+    color: #FB4E0B;
+}
+
+    .section-app a:hover, .section-psv a:hover, .section-missing a:hover {
+        text-decoration: underline;
+        color: black;
+    }
+
+.table thead {
+    background: #343a40 !important;
+    color: white;
+}
+
+.table tbody tr:hover {
+    background: rgba(0, 0, 255, 0.1);
+}
+
+.daterangepicker .drp-selected {
+    display: none;
+}
+
+.dt-scroll-head {
+    display: none;
+}
+
+.d-md-flex {
+    display: block !important;
+}
+
+.accordion-button {
+    background-color: #005071;
+    color: #fff !important;
+}
+
+.accordion-body {
+    background-color: #f8f9fa;
+}
+
+/* Default collapsed state */
+.accordion-button.custom-toggle {
+    background-color: #04668f;
+    color: #fff;
+}
+
+/* Optional: Custom arrow color */
+.accordion-button::after {
+    filter: brightness(0) invert(1); /* white arrow */
+}
+
+/* Optional: Expanded arrow rotation */
+.accordion-button:not(.collapsed)::after {
+    transform: rotate(180deg);
+}

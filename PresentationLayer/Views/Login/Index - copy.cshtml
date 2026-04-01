@@ -1,0 +1,572 @@
+﻿
+@{
+    Layout = null;
+}
+
+@model CRM.Models.Login
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>CRM - Login &amp; Flow</title>
+    <link rel="icon" type="image/png" href="~/Content/Images/crm_thumbnail.png" />
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @*@Scripts.Render("~/bundles/chosen")*@
+    @Scripts.Render("~/bundles/bootstrap")
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/CRM/Login/ManageUserLogin.js"></script>
+</head>
+<body style="padding-top: 20px">
+    @*<div>*@
+    @using (Html.BeginForm("Index", "Login", FormMethod.Post, new { id = "formLogin" }))
+    {
+        if (CRM.UI.Helpers.CommonHelper.ThisUserSession == null)
+        {
+            <div style="margin: auto; width: 20%; text-align: center">
+                <img src="~/Content/Images/crm_thumbnail.png" width="120" height="100" />
+            </div>
+            <div style="margin: auto; width: 20%; padding: 10px;" id="divLoginCred">
+                <hr />
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div style="margin: auto;">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.UserId, htmlAttributes: new { @class = "control-label col-md-4" })
+                                <div class="col-md-auto">
+                                    @Html.EditorFor(model => model.UserId, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.UserId, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Pwd, htmlAttributes: new { @class = "control-label col-md-4" })
+                                <div class="col-md-auto">
+                                    @Html.PasswordFor(model => model.Pwd, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Pwd, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <hr />
+            </div>
+            <div style="margin: auto; width: 40%;">
+                <div style="margin: auto;">
+                    <div class="row justify-content-center">
+                        <div class="col-md-auto">
+                            <input type="submit" value="Submit" class="btn btn-default btn-primary" id="btnSubmit" />
+                        </div>
+                        <div class="col-md-auto">
+                            <input type="button" value="Reset" class="btn btn-secondary" id="btnReset" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-3 bg-light border rounded-3" style="text-align: center">
+                        <div style="margin: auto; padding: 10px">
+                            @if (Model.Stats != null)
+                            {
+                                <div style="margin: auto;">
+                                    @*<div class="justify-content-center">Callbacks</div>*@
+                                    <!--<div style="padding: 10px">
+                                        <h5>Enrollments</h5>-->
+                                        @*<div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckChecked" checked onclick="ShowHide('MTD')" />
+            <label class="form-check-label" for="flexSwitchCheckChecked">MTD</label>
+        </div>
+        <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckChecked1" checked Onclick="ShowHide('YTD')" />
+            <label class="form-check-label" for="flexSwitchCheckChecked">YTD</label>
+        </div>*@
+
+                                        <!--<link href="https://cdn.jsdelivr.net/css-toggle-switch/latest/toggle-switch.css" rel="stylesheet" />
+                                        <div class="row" style="margin: 0px 0px 0px 5px">
+                                            <div class="col-md-auto">
+
+                                                <div class="switch-toggle switch-3 switch-candy" style="background-color:grey; width:210px; ">
+                                                    <input id="ytd" name="state-d" class="" type="radio" checked onclick="ShowHide('YTD')" />
+                                                    <label for="ytd" onclick="" style="background-color:lightblue">YTD</label>-->
+
+                                                    @*<input id="na" name="state-d" type="radio" disabled checked="checked" />
+                    <label for="na" class="disabled" onclick="">&nbsp;</label>*@
+
+                                                    <!--<input id="mtd" name="state-d" type="radio" checked onclick="ShowHide('MTD')" />
+                                                    <label for="mtd" onclick="" style="background-color:lightblue">MTD</label>
+
+                                                    <a></a>
+                                                </div>
+                                                </div>
+                                            </div>-->
+
+
+                                                @*<div class="row">
+                    <div class="col-md-auto">
+
+                        <div class="form-group" id="total">
+                            1. Total Enrollments - @Html.DisplayFor(model => model.Stats.TotalEnrollments)
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-auto">
+                        <div class="form-group" id="MTD">
+                            2. MTD Enrollments - @Html.DisplayFor(model => model.Stats.TotalEnrollments_MonthToDate)
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-auto">
+                        <div class="form-group" id="cr">
+                            3. Conversion Rate:
+                            <div class="row" style="margin: 0px 0px 0px 5px">
+                                <div class="col-md-auto">
+                                    <div class="form-group" id="YTD">
+                                        a. YTD - 10%
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin: 0px 0px 0px 5px">
+                                <div class="col-md-auto">
+                                    <div class="form-group" id="MTD1">
+                                        b. MTD - 10%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-auto">
+                        <div class="form-group" id="breakup">
+                            4. Breakup of Total by Plan-type:
+                            <div class="row" style="margin: 0px 0px 0px 5px">
+                                <div class="col-md-auto">
+                                    <div class="form-group">
+                                        a. MA - @Html.DisplayFor(model => model.Stats.TotalEnrollments_MA)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin: 0px 0px 0px 5px">
+                                <div class="col-md-auto">
+                                    <div class="form-group">
+                                        b. MS - @Html.DisplayFor(model => model.Stats.TotalEnrollments_MS)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin: 0px 0px 0px 5px">
+                                <div class="col-md-auto">
+                                    <div class="form-group">
+                                        c. PDP - @Html.DisplayFor(model => model.Stats.TotalEnrollments_PDP)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin: 0px 0px 0px 5px">
+                                <div class="col-md-auto">
+                                    <div class="form-group">
+                                        d. ANC - @Html.DisplayFor(model => model.Stats.TotalEnrollments_ANC)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+                                            <!--</div>
+                                            <div class="row" style="margin: 0px 0px 0px 5px">
+                                                <div class="col-md-auto">
+                                                    <div class="card card-info" style="width:230px;">
+                                                        <div class="card-header text-bg-secondary" style="height:50%">
+                                                            <h6 class="card-title">Total Enrollments </h6>
+                                                            <div class="card-tools">
+                                                                <!-- Buttons, labels, and many other things can be placed here! -->
+                                                                <!-- Here is a label for example -->
+                                                                <!--<span class="badge badge-primary"></span>
+                                                            </div>-->
+                                                            <!-- /.card-tools -->
+                                                        <!--</div>-->
+                                                        <!-- /.card-header -->
+                                                        <!--<div class="card-body">
+                                                            @Html.DisplayFor(model => model.Stats.TotalEnrollments)
+                                                        </div>-->
+                                                        <!-- /.card-body -->
+
+
+                                                    <!--</div>
+                                                </div>
+                                            </div>
+                                            <div class="row" style="margin: 0px 0px 0px 5px" id="ENROLLMENT">
+                                                <div class="col-md-auto">
+                                                    <div class="card card-info" style="width:230px;">
+                                                        <div class="card-header text-bg-secondary">
+                                                            <h6 class="card-title" id="MTD">MTD Enrollments </h6>
+                                                            <h6 class="card-title" id="YTD" style="display:none;">YTD Enrollments  </h6>
+                                                            <div class="card-tools">-->
+                                                                <!-- Buttons, labels, and many other things can be placed here! -->
+                                                                <!-- Here is a label for example -->
+                                                                <!--<span class="badge badge-primary"></span>
+                                                            </div>-->
+                                                            <!-- /.card-tools -->
+                                                        <!--</div>-->
+                                                        <!-- /.card-header -->
+                                                        <!--<div class="card-body" id="MTDBODY">
+                                                            @Html.DisplayFor(model => model.Stats.TotalEnrollments_MonthToDate)
+                                                        </div>
+                                                        <div class="card-body" id="YTDBODY" style="display:none;">
+                                                            -
+                                                        </div>-->
+                                                        <!-- /.card-body -->
+
+                                                    <!--</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row" style="margin: 0px 0px 0px 5px" id="cr">
+                                                <div class="col-md-auto">
+                                                    <div class="card card-info" style="width:230px;">
+                                                        <div class="card-header text-bg-secondary">
+                                                            <h6 class="card-title">Conversion Rate</h6>
+                                                            <div class="card-tools">-->
+                                                                <!-- Buttons, labels, and many other things can be placed here! -->
+                                                                <!-- Here is a label for example -->
+                                                                <!--<span class="badge badge-primary"></span>
+                                                            </div>-->
+                                                            <!-- /.card-tools -->
+                                                        <!--</div>-->
+                                                        <!-- /.card-header -->
+                                                        <!--<div class="card-body" id="YTDCR" style="display:none;">
+                                                            YTD - 10%
+                                                        </div>-->
+                                                        <!-- /.card-body -->
+                                                        <!--<div class="card-body" id="MTDCR">
+                                                            MTD - 10%
+                                                        </div>-->
+                                                        <!-- /.card-footer -->
+                                                    <!--</div>
+                                                </div>
+                                            </div>
+                                            <div class="row" style="margin: 0px 0px 0px 5px">
+                                                <div class="col-md-auto">
+                                                    <div class="card card-info" style="width:230px;">
+                                                        <div class="card-header text-bg-secondary">
+                                                            <h6 class="card-title"> Breakup of Total by Plan-type</h6>
+                                                            <div class="card-tools">-->
+                                                                @*Buttons, labels, and many other things can be placed here!
+                                Here is a label for example*@
+                                                                <!--<span class="badge badge-primary"></span>
+                                                            </div>-->
+                                                            @*/.card-tools*@
+                                                        <!--</div>-->
+                                                        @*/.card-header*@
+                                                        <!--<div class="card-body">
+                                                             MA -  @Html.DisplayFor(model => model.Stats.TotalEnrollments_MA)
+                                                        </div>-->
+                                                        @*/.card-body*@
+                                                        <!--<div class="card-footer">
+                                                            MS - @Html.DisplayFor(model => model.Stats.TotalEnrollments_MS)
+                                                        </div>
+                                                        <div class="card-body">
+                                                             PDP -@Html.DisplayFor(model => model.Stats.TotalEnrollments_PDP)
+                                                        </div>
+                                                        <div class="card-footer">
+                                                             ANC - @Html.DisplayFor(model => model.Stats.TotalEnrollments_ANC)
+                                                        </div>-->
+                                                        @*/.card-footer*@
+                                                    </div>
+                                                //</div>
+                                           // </div>-->
+
+
+                                            @*<div style="margin: 5px; padding: 10px">
+                <h5>Today's Upcoming Callback</h5>
+                @foreach (var callback in Model.Stats.UpcomingCallbacks)
+                {
+                    <div class="row">
+                        <div class="col-md-auto">
+                            <div class="form-group">
+                                Callback Time - @Html.DisplayFor(modelItem => callback.Callback_TimeString)hrs
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-auto">
+                            <div class="form-group">
+                                Callback Number - @Html.DisplayFor(modelItem => callback.Callback_Number)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-auto">
+                            <div class="form-group">
+                                Customer Name - @Html.DisplayFor(modelItem => callback.Customer_Name)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-auto">
+                            <div class="form-group">
+                                Customer Address Zip - @Html.DisplayFor(modelItem => callback.Customer_Zip)
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>*@
+                                       // </div>
+                                        @*<div style="margin: auto; padding: 10px">
+            <div style="margin: auto;">
+                <div class="row justify-content-center">
+                    <div class="col-md-auto">
+                        <input type="button" value="Go to Scheduled Callback" class="btn btn-default btn-secondary" id="btnContinueToCallback" />
+                    </div>
+                </div>
+            </div>
+        </div>*@
+                                        }
+                                    </div>
+                                </div>
+                    <div class="col-md-6">
+                        <div style="margin: auto; padding: 10px; text-align: center">
+                            <img src="~/Content/Images/crm_thumbnail.png" width="120" height="100" /><br />
+                        </div>
+                        <div style="margin: auto; padding: 10px; text-align: center">
+                            <hr />
+                            Welcome @CRM.UI.Helpers.CommonHelper.ThisUserSession.LoginDetails.User.FirstName. What would you like to do today?
+                        </div>
+                        <div style="margin: auto; padding: 10px; text-align: center">
+                            <div style="margin: auto; padding: 10px; width: 60%;" id="divChooseFlow">
+                                <div style="margin: auto;">
+                                    <div class="row">
+                                        <div class="col-md-auto">
+                                            <div class="form-group">
+                                                @Html.RadioButtonFor(model => model.Mode, "new", new { @id = "Mode1" }) Capture a new interaction
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-auto">
+                                            <div class="form-group">
+                                                @Html.RadioButtonFor(model => model.Mode, "edit", new { @id = "Mode2", @disabled = true }) Search past interaction(s)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @*<div class="row">
+                                            <div class="col-md-auto">
+                                                <div class="form-group">
+                                                    @Html.RadioButtonFor(model => model.Mode, "callback", new { @id = "Mode3" }) Search for callback
+                                                </div>
+                                            </div>
+                                        </div>*@
+                                </div>
+                            </div>
+                            <hr />
+                        </div>
+                        <div style="margin: auto; padding: 10px">
+                            <div style="margin: auto;">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-auto">
+                                        <input type="submit" value="Continue" class="btn btn-default btn-primary" id="btnSetFlowAndRedirect" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 bg-light border rounded-3" style="text-align: center">
+                        <div style="margin: auto; padding: 10px">
+                            @if (Model.Stats != null)
+                            {
+                                <div style="margin: auto;">
+                                    @*<div class="justify-content-center">Callbacks</div>*@
+                                    <div style="padding: 10px">
+                                        <h5>Scheduled Callbacks</h5>
+                                        <div class="row">
+                                            <div class="col-md-auto">
+                                                <div class="form-group">
+                                                    1. Total Callbacks - @Html.DisplayFor(model => model.Stats.TotalCallbacks)
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-auto">
+                                                <div class="form-group">
+                                                    2. Total Pending - @Html.DisplayFor(model => model.Stats.TotalPending)
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-auto">
+                                                <div class="form-group">
+                                                    3. Scheduled Today - 01 @*@Html.DisplayFor(model => model.Stats.TotalPendingCallbacks)*@
+                                                    <div class="row" style="margin: 0px 0px 0px 5px">
+                                                        <div class="col-md-auto">
+                                                            <div class="form-group">
+                                                                a. Pending - 01 @*@Html.DisplayFor(model => model.Stats.TotalPendingCallbacks)*@
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row" style="margin: 0px 0px 0px 5px">
+                                                        <div class="col-md-auto">
+                                                            <div class="form-group">
+                                                                b. Completed - 00 @*@Html.DisplayFor(model => model.Stats.TotalPendingCallbacks)*@
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="margin: 5px; padding: 10px">
+                                        <h5>Today's Upcoming Callback</h5>
+                                        @foreach (var callback in Model.Stats.UpcomingCallbacks)
+                                        {
+                                            @*<div class="row">
+                                                    <div class="col-md-auto">
+                                                        <div class="form-group">
+                                                            Callback-date - @Html.DisplayFor(modelItem => callback.Callback_DateString)
+                                                        </div>
+                                                    </div>
+                                                </div>*@
+                                            <div class="row">
+                                                <div class="col-md-auto">
+                                                    <div class="form-group">
+                                                        Callback Time - @Html.DisplayFor(modelItem => callback.Callback_TimeString)hrs
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-auto">
+                                                    <div class="form-group">
+                                                        Callback Number - @Html.DisplayFor(modelItem => callback.Callback_Number)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-auto">
+                                                    <div class="form-group">
+                                                        Customer Name - @Html.DisplayFor(modelItem => callback.Customer_Name)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-auto">
+                                                    <div class="form-group">
+                                                        Customer Address Zip - @Html.DisplayFor(modelItem => callback.Customer_Zip)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                                <div style="margin: auto; padding: 10px">
+                                    <div style="margin: auto;">
+                                        <div class="row justify-content-center">
+                                            <div class="col-md-auto">
+                                                @*<input type="button" value="Go to Scheduled Callback" class="btn btn-default btn-secondary" id="btnContinueToCallback" />*@
+                                                <a id="btnContinueToCallback" href="/ScheduledCallbacks/Search?sentFromLanding=true" class="btn btn-default btn-secondary">Go to Scheduled Callback</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    @*</div>*@
+
+
+
+<script>
+    //function ShowHide(clickedbutton) {
+    //    var divMTD = document.getElementById('MTD');
+    //    var a = document.getElementById('ytd');
+    //    //var total = document.getElementById('total');
+    //    var cr = document.getElementById('cr');
+    //    var enrollment = document.getElementById('ENROLLMENT');
+    //    var b = document.getElementById('mtd');
+    //    var c = document.getElementById('na');
+    //    var divMTDCR = document.getElementById('MTDCR');
+    //    var divYTDCR = document.getElementById('YTDCR');
+    //    var divYTD = document.getElementById('YTD');
+    //    var ytdbody = document.getElementById('YTDBODY');
+    //    var mtdbody = document.getElementById('MTDBODY');
+    //    if (clickedbutton == 'MTD')
+    //    {
+    //        if (divMTD.style.display === "none")
+    //        {
+               
+    //            //divMTD.style.display = "none";
+    //            ytdbody.style.display = "none";
+    //            mtdbody.style.display = "block";
+    //            divYTD.style.display = "none";
+    //            divYTDCR.style.display = "none";
+    //            divMTDCR.style.display = "block";
+    //            divMTD.style.display = "block";
+    //        }
+    //        else
+    //        {
+    //            divMTD.style.display = "none";
+    //            divMTDCR.style.display = "none";
+    //            mtdbody.style.display = "none";
+    //        } 
+    ////hide the ytd div;
+    ////show MTD div
+    //    }
+    //    if (clickedbutton == 'YTD')
+    //    {
+    //        if (divYTD.style.display === "none")
+    //        {
+    //            ytdbody.style.display = "block";
+    //            mtdbody.style.display = "none";
+    //            divMTD.style.display = "none";
+    //            divMTDCR.style.display = "none";
+    //            divYTDCR.style.display = "block";
+    //            divYTD.style.display = "block";
+    //        }
+    //        else
+    //        {
+    //            divYTD.style.display = "none";
+    //            divYTDCR.style.display = "none";
+    //            ytdbody.style.display = "none";
+    //        } 
+
+    ////hide the MTDdiv;
+    ////show ytddiv
+    //    }
+    //    if (ytd.checked == false && mtd.checked == false)
+    //    {
+    //        cr.style.display = "none";
+    //        enrollment.style.display = "none";
+    //        //divYTDCR.style.display = "none";
+    //        //divYTD.style.display = "none";
+    //    }
+    //    else 
+    //    {
+    //        cr.style.display = "block";
+    //        enrollment.style.display = "block";
+    //        //divMTD.style.display = "block";
+    //        //divMTDCR.style.display = "block";
+    //        //divYTDCR.style.display = "block";
+    //        //divYTD.style.display = "block";
+    //    }
+    //}
+    
+</script>
+
+</body>
+
+
+</html>

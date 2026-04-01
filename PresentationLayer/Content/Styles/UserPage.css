@@ -1,0 +1,45 @@
+﻿label {
+    margin-right: 20px;
+    margin-bottom: 5px;
+}
+
+.form-label {
+    font-size: 15px;
+}
+
+table thead tr {
+    background-color: #005071;
+    height: 40px;
+    color: white;
+}
+
+table tbody tr {
+    height: 40px;
+}
+
+table thead tr th, tbody tr td {
+    padding-left: 8px;
+}
+
+.table-section button {
+    width: auto
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #888;
+}
+
+.modal-backdrop.show {
+    background-color: rgba(0,0,0,0.3) !important;
+    backdrop-filter: blur(5px);
+}
+
+input[type="checkbox"].is-invalid {
+    outline: 2px solid red;
+    outline-offset: 2px;
+}

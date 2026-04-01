@@ -1,0 +1,350 @@
+﻿@model CRM.Models.TablesViewModel
+@{
+    ViewBag.Title = "ProviderReports";
+    Layout = "~/Views/Shared/_Layout_Provider.cshtml";
+}
+
+<link href="~/Content/Styles/dashboard.css" rel="stylesheet" />
+<link href="~/Content/Styles/report.css" rel="stylesheet" />
+
+@{
+    int i = 0;
+}
+
+
+<div class="accordion" id="accordionExample" style="margin-top: 20px;">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button custom-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                Provider Inflow Raw Report
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+            <div class="accordion-body">
+                <div class="section section-inflow" style="margin-bottom: 0px !important;">
+                    <div class="d-flex align-items-center gap-2">
+                        <div><label class="col-form-label">Select Date Range (filter by Application Submit Date):</label></div>
+                        <div>
+                            <input type="text" id="dateRange" class="form-control" placeholder="Select date range" style="width: 250px; height: 32px; font-size: 13px;">
+                        </div>
+                        <div><button id="showreport" class="btn btn-sm provider-btn" style="height: 32px; font-size: 13px;">Show Report</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingTwo">
+            <button class="accordion-button collapsed custom-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                Application Status Report
+            </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+            <div class="accordion-body">
+                <div class="section section-app">
+                    <div class="grid grid-4">
+                        @foreach (System.Data.DataColumn col in Model.Table1.Columns)
+                        {
+                            <a href="@Url.Action("ProviderReportsData", "Provider", new { reportStatus = col.ColumnName, reportName = "Application Status" })">
+                                <div class="card" style="height: 127px;">
+                                    <h3>@col.ColumnName</h3>
+                                    <div class="count">@Model.Table1.Rows[i][col.ColumnName]</div>
+                                    <span hidden="hidden">@i= @i + 1;</span>
+                                </div>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingThree">
+            <button class="accordion-button collapsed custom-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                PSV Check Status Report
+            </button>
+        </h2>
+        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+            <div class="accordion-body">
+                <div class="section section-psv">
+                    <div class="grid grid-5">
+                        @foreach (System.Data.DataRow rows in Model.Table2.Rows)
+                        {
+                            <div class="card">
+                                <h3>@rows.ItemArray[0]</h3>
+                                <a href="@Url.Action("ProviderReportsData", "Provider", new { reportStatus = @rows.ItemArray[0], reportType = "Verified", reportName = "PSV Check Status" })"><div class="small-text">Verified - @rows.ItemArray[1]</div></a>
+                                <a href="@Url.Action("ProviderReportsData", "Provider", new { reportStatus = @rows.ItemArray[0], reportType = "Pending", reportName = "PSV Check Status" })"><div class="small-text">Pending  - @rows.ItemArray[2]</div></a>
+                                <a href="@Url.Action("ProviderReportsData", "Provider", new { reportStatus = @rows.ItemArray[0], reportType = "Followup with Provider", reportName = "PSV Check Status" })"><div class="small-text">Followup with Provider - @rows.ItemArray[3]</div></a>
+                                <a href="@Url.Action("ProviderReportsData", "Provider", new { reportStatus = @rows.ItemArray[0], reportType = "Not Applicable", reportName = "PSV Check Status" })"><div class="small-text">Not Applicable - @rows.ItemArray[4]</div></a>
+                                <a href="@Url.Action("ProviderReportsData", "Provider", new { reportStatus = @rows.ItemArray[0], reportType = "On Hold", reportName = "PSV Check Status" })"><div class="small-text">On Hold - @rows.ItemArray[5]</div></a>
+                                @if (rows.ItemArray[0].ToString() != "Submitted Documents" && rows.ItemArray[0].ToString() != "State License Verification")
+                                {
+                                    <a href="@Url.Action("ProviderReportsData", "Provider", new { reportStatus = @rows.ItemArray[0], reportType = "Red Flag", reportName = "PSV Check Status" })"><div class="small-text">Red Flag - @rows.ItemArray[6]</div></a>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingThree">
+            <button class="accordion-button collapsed custom-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseThree">
+                Provider Missing Information / Documents Report
+            </button>
+        </h2>
+        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+            <div class="accordion-body">
+                <div class="section section-missing">
+                    <div class="grid grid-4">
+                        @foreach (System.Data.DataColumn col in Model.Table3.Columns)
+                        {
+                            <a href="@Url.Action("ProviderReportsData", "Provider", new {  reportName = "Provider Missing Information / Documents", reportStatus = col.ColumnName })">
+                                <div class="card">
+                                    <h3>@col.ColumnName</h3><div class="count">@Model.Table3.Rows[i][col.ColumnName]</div>
+                                    <span hidden="hidden">@i= @i + 1;</span>
+                                </div>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal show fade" id="dynamicTableModal" tabindex="-1" aria-labelledby="tableModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="margin-left: 200px;">
+        <div class="modal-content" style="width: 135%;">
+            <div class="modal-header">
+                <h6 class="modal-title" id="tableModalLabel"></h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-wrapper" width="100%">
+                    <table id="dynamicTable" class="table table-bordered display nowrap" style="width:100%; font-size:12px;">
+                        <thead class="table-secondary"></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+
+        $('#backPage').click(function () {
+            if ('@Session["UserRole"].ToString()' == '@CRM.Common.Constants.PROVIDER_USERAGENT') {
+                window.location.href = "@Url.Action("AgentDashboard", "Provider")";
+            } else {
+                 window.location.href = "@Url.Action("Dashboard", "Provider")";
+            }
+        })
+
+        // Custom filter
+        $.fn.dataTable.ext.search.push(
+            function (settings, data, dataIndex) {
+                var min = $('#dateRange').data('daterangepicker')?.startDate;
+                var max = $('#dateRange').data('daterangepicker')?.endDate;
+                var date = moment(data[1], 'YYYY-MM-DD'); // Assuming date is in 2nd column (index 1)
+
+                if (!min || !max) return true;
+                return date.isBetween(min, max, null, '[]'); // Inclusive
+            }
+        );
+
+        const dateRange = getOneMonthRange();
+        $('#dateRange').val(dateRange.from + ' to ' + dateRange.to);
+
+        // Initialize Date Range Picker
+        $('#dateRange').daterangepicker({
+            autoUpdateInput: false,
+            minDate: moment().subtract(1, 'years'),
+            maxDate: moment(),
+            opens: 'center',   // or 'left' / 'right' based on layout
+            locale: {
+                cancelLabel: 'Clear'
+            }
+        });
+
+        $('#dateRange').on('apply.daterangepicker', function (ev, picker) {
+            $(this).val(picker.startDate.format('MM-DD-YYYY') + ' to ' + picker.endDate.format('MM-DD-YYYY'));
+        });
+
+        $('#dateRange').on('cancel.daterangepicker', function (ev, picker) {
+            $(this).val('');
+        });
+
+        $('.grid a').click(function () {
+            event.preventDefault(); // Prevent the default action (navigation)
+            var href = $(this).attr("href");
+            //alert(href)
+            $.ajax({
+                url: href, // Replace with your controller name
+                method: 'GET',
+                success: function (data) {
+                    $('#dynamicTable').DataTable().destroy();
+                    const $thead = $('#dynamicTable thead');
+                    const $tbody = $('#dynamicTable tbody');
+                    $thead.empty();
+                    $tbody.empty();
+                    let headers = Object.keys(data.response[0]);
+                    let thead = '<tr>';
+                    $.each(headers, function (i, header) {
+                        thead += '<th>' + header + '</th>';
+                    });
+                    thead += '</tr>';
+                    $('#dynamicTable thead').html(thead);
+                    if (data.response.length > 0) {
+                        if (data.response[0].ProviderName != 0) {
+                            let tbody = '';
+                            $.each(data.response, function (i, row) {
+                                tbody += '<tr>';
+                                $.each(headers, function (j, key) {
+                                    tbody += '<td>' + row[key] + '</td>';
+                                });
+                                tbody += '</tr>';
+                            });
+
+                            $('#dynamicTable tbody').html(tbody);
+                        } else {
+                            $('#dynamicTable tbody').html('');
+                        }
+                    } else {
+                        $('#dynamicTable tbody').html('<tr><td colspan="100%">No data found</td></tr>');
+                    }
+
+
+                    $('#tableModalLabel').text(data.ReportName + ' - ' + data.ReportStatus);
+
+                    $('#dynamicTable').DataTable({
+                        "scrollX": true,
+                        "bLengthChange": false,
+                        "ordering": false,
+                        "searching": false,
+                        "pageLength": 5,
+                        "layout": {
+                            topStart: {
+                                buttons: [
+                                    {
+                                        extend: 'excel',
+                                        text: 'Export Excel',
+                                        filename: function () {
+                                            const now = new Date();
+                                            return data.ReportName + '_' + data.ReportStatus + '_Export_' + now.toISOString().slice(0, 19).replace(/[-:T]/g, '');
+                                        },
+                                        title: data.ReportName + "-" + data.ReportStatus
+                                    }
+                                ]
+                            }
+                        },
+                        responsive: false, // Optional: makes it adapt better to screen size
+                        columnDefs: [
+                            { targets: '_all', autoWidth: true }
+                        ]
+                    }).columns.adjust().draw();
+
+                    // Show the modal
+                    var tableModal = new bootstrap.Modal(document.getElementById('dynamicTableModal'), {
+                        backdrop: false,
+                        keyboard: false
+                    });
+                    tableModal.show();
+                },
+                error: function () {
+                    alert('Error fetching data.');
+                }
+            });
+        });
+
+        $('#showreport').click(function () {
+            event.preventDefault();
+            var dateStr = $('#dateRange').val();
+
+            if (dateStr === '') {
+                alert("Please select Date Range!");
+                return;
+            }
+            const [fromDate, toDate] = dateStr.split("to").map(str => str.trim());
+
+            $.ajax({
+                url: "@Url.Action("ProviderReportsData", "Provider")", // Replace with your controller name
+                method: 'GET',
+                data: { reportStatus: fromDate, reportType: toDate, reportName: "Provider Inflow Report"},
+                success: function (data) {
+                    ;
+                    $('#dynamicTable').DataTable().destroy();
+                    const $thead = $('#dynamicTable thead');
+                    const $tbody = $('#dynamicTable tbody');
+                    $thead.empty();
+                    $tbody.empty();
+                    if (data.response.length > 0) {
+                        let headers = Object.keys(data.response[0]);
+                        let thead = '<tr>';
+                        $.each(headers, function (i, header) {
+                            thead += '<th>' + header + '</th>';
+                        });
+                        thead += '</tr>';
+                        $('#dynamicTable thead').html(thead);
+
+                        let tbody = '';
+                        $.each(data.response, function (i, row) {
+                            tbody += '<tr>';
+                            $.each(headers, function (j, key) {
+                                tbody += '<td>' + row[key] + '</td>';
+                            });
+                            tbody += '</tr>';
+                        });
+                        $('#dynamicTable tbody').html(tbody);
+                    } else {
+                        $('#dynamicTable tbody').html('<tr><td colspan="100%">No data found</td></tr>');
+                    }
+
+                    $('#dynamicTable').DataTable({
+                        scrollX: true,
+                        "bLengthChange": false,
+                        "ordering": false,
+                        "searching": false,
+                        "pageLength": 5,
+                        "layout": {
+                            topStart: {
+                                buttons: [
+                                    {
+                                        extend: 'excel',
+                                        text: 'Export Excel',
+                                        filename: function () {
+                                            const now = new Date();
+                                            return data.ReportName + '_' + data.ReportStatus + '_Export_' + now.toISOString().slice(0, 19).replace(/[-:T]/g, '');
+                                        },
+                                        title: data.ReportName + "-" + data.ReportStatus
+                                    }
+                                ]
+                            }
+                        },
+                        autoWidth: true, // Disable automatic static widths
+                        responsive: false, // Optional: makes it adapt better to screen size
+                        columnDefs: [
+                            { targets: '_all', autoWidth: true }
+                        ]
+                    }).columns.adjust().draw();
+
+                    $('#tableModalLabel').text("Provider Inflow Report");
+
+                    // Show the modal
+                    var tableModal = new bootstrap.Modal(document.getElementById('dynamicTableModal'), {
+                        backdrop: false,
+                        keyboard: false
+                    });
+                    tableModal.show();
+
+                    $('#dateRange').val("");
+                },
+                error: function () {
+                    alert('Error fetching data.');
+                }
+            });
+        });
+    });
+</script>

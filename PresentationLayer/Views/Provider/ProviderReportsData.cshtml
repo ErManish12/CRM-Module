@@ -1,0 +1,141 @@
+﻿@model IEnumerable<CRM.Models.ProviderDetails>
+@{
+    ViewBag.Title = "ProviderReportsData";
+    Layout = "~/Views/Shared/_Layout_Provider.cshtml";
+}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .card {
+        padding: 16px;
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .table thead {
+        background: #343a40;
+        color: white;
+    }
+
+    .table tbody tr:hover {
+        background: rgba(0, 0, 255, 0.1);
+    }
+
+
+    .dataTables_filter input {
+        border-radius: 20px;
+        padding: 5px 10px;
+        border: 1px solid #ddd;
+    }
+
+    button.dt-button.buttons-excel.buttons-html5 {
+        border-radius: 7px;
+        width: 80px;
+    }
+</style>
+
+<h2 class="mb-3 text-center">Provider Application Reports</h2>
+
+<div class="card">
+    <table id="providerData" class="table table-striped table-hover" style="width:100%; font-size:14px;">
+        <thead class="table-info">
+            <tr>
+                <th>Provider Name</th>
+                <th>Provider NPI</th>
+                <th>Provider Contact</th>
+                <th>Provider Email</th>
+                <th>Request Type</th>
+                <th>Provider Type</th>
+                <th>Application Submit Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null)
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ProviderName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ProviderNPI)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ProviderContact)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ProviderEmail)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ProviderType)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.RequestType)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ApplicationSubmitDate)
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="8"> No data found !</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#providerData").DataTable({
+            "bLengthChange": false,
+            "autoWidth": false,
+            "ordering": false,
+            "buttons": ['excel'],
+            "searching": false,
+            "layout": {
+                topStart: {
+                    buttons: ['excel']
+                }
+            }
+
+        })
+
+        $("#uploadBtn").click(function () {
+            ;
+            var file = $("#formFileSm")[0].files[0];
+            if (!file) {
+                alert("Please select a file.");
+                return;
+            }
+
+            var formData = new FormData();
+            formData.append("file", file);
+
+            $.ajax({
+                url: "@Url.Action("UploadExcelFile", "Provider")",
+                type: "POST",
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    alert(response.message);
+                    window.location.href = "@Url.Action("ProviderMasterList", "Provider")";
+                },
+                error: function () {
+                    $("#message").html("Error uploading file.");
+                }
+            });
+        });
+
+        $("#btnGenerateReport").click(function() {
+            window.location.href = "@Url.Action("ProviderReports", "Provider")";
+        });
+    });
+</script>

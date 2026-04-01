@@ -1,0 +1,17 @@
+# Ignore all .vs folders in solution and subprojects
+**/.vs/
+
+# Ignore common Visual Studio files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Ignore build outputs
+[Bb]in/
+[Oo]bj/
+
+# Ignore NuGet packages
+*.nupkg
+packages/
+*.snupkg

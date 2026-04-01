@@ -1,0 +1,177 @@
+﻿@using CRM.Common;
+
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" type="image/png" href="~/Content/Images/crm_thumbnail.png" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+
+    @*<link href="~/Content/Styles/style.css" rel="stylesheet" />*@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/3.2.2/css/buttons.dataTables.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/css/bootstrap-datepicker.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+    <link href="~/Content/Styles/LayoutStyle.css" rel="stylesheet" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.1/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+    <script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/2.2.2/js/dataTables.bootstrap5.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.2/js/dataTables.buttons.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.2/js/buttons.dataTables.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.2/js/buttons.print.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/js/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdn.datatables.net/fixedcolumns/4.3.0/js/dataTables.fixedColumns.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+    <script src="~/Scripts/CRM/script.js"></script>
+
+</head>
+
+
+<body>
+    <!-- Global Loader -->
+    @*<div id="globalLoader" class="global-loader">
+        <div class="custom-loader"></div>
+        <div class="loader-text">Loading...</div>
+    </div>*@
+
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="logo">
+            <img src="~/Content/Images/exl_logo_rgb_orange_pos_94.png" alt="EXL" />
+            <span class="project_name">Credentialing Workflow Management Tool</span>
+        </div>
+        <div class="user-info dropdown">
+            <img src="https://www.w3schools.com/howto/img_avatar2.png" alt="User">
+            <span class="dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="font-size: 14px;">Welcome,  @CRM.UI.Helpers.CommonHelper.ThisUserSession.LoginDetails.User.UserId (@CRM.UI.Helpers.CommonHelper.ThisUserSession.LoginDetails.User.UserRole)</span>
+            <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown" style="min-width: 200px;">
+                <li><a class="dropdown-item" href="/Login/ChangePassword"><i class="fa fa-unlock-alt" aria-hidden="true"></i>&nbsp; Change Password</a></li>
+                <li><a class="dropdown-item" href="/Login/Logout"><i class="fa fa-sign-out" aria-hidden="true"></i>&nbsp; Logout</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Sidebar Section -->
+    <div class="layout">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="sidebar collapsed">
+            <div class="collapseIcon">
+                <button class="btn btn-sm" onclick="toggleSidebar()"><span class="material-icons">menu</span></button>
+            </div>
+            <ul class="nav flex-column">
+                @if (CRM.UI.Helpers.CommonHelper.ThisUserSession.LoginDetails.User.UserRole == Constants.PROVIDER_QA)
+                {
+                    <li class="nav-item"><a class="nav-link" href="~/Provider/QADashboard" title="Dashboard"><span class="material-icons">dashboard</span><span class="text"> Dashboard</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/Provider/QAChart" title="Charts"><span class="material-icons">pie_chart</span><span class="text"> Charts</span></a></li>
+                }
+                else if (CRM.UI.Helpers.CommonHelper.ThisUserSession.LoginDetails.User.UserRole == Constants.PROVIDER_ADMIN)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" href="~/Provider/Dashboard" title="Dashboard"><span class="material-icons">dashboard</span><span class="text"> Dashboard</span></a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="~/Provider/AddUser" title="User List"><span class="material-icons">group</span><span class="text"> User List</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/Provider/AssignAgent" title="Re-Assign Agent"><span class="material-icons">assignment_ind</span><span class="text"> Re-Assign Agent</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/Provider/QaAssignee" title="QA Allocation"><span class="material-icons">how_to_reg</span><span class="text"> QA Allocation</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/Provider/ProviderReports" title="Report"><span class="material-icons">bar_chart</span><span class="text"> Reports</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/Provider/ChartReport" title="Charts"><span class="material-icons">pie_chart</span><span class="text"> Charts</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/EmailTemplates/Provider/Credentialing Workflow_template.xlsx" title="Agent Template"><span class="material-icons">description</span><span class="text">Agent Template</span></a></li>
+                }
+                else if (CRM.UI.Helpers.CommonHelper.ThisUserSession.LoginDetails.User.UserRole == Constants.PROVIDER_USERAGENT)
+                {
+                    <li class="nav-item"><a class="nav-link" href="~/Provider/AgentDashboard" title="Dashboard"><span class="material-icons">dashboard</span><span class="text"> Dashboard</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/Provider/ProviderReports" title="Report"><span class="material-icons">bar_chart</span><span class="text"> Report</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/Provider/ChartReport" title="Charts"><span class="material-icons">pie_chart</span><span class="text"> Charts</span></a></li>
+                }
+                <li class="nav-item"><a class="nav-link" id="appStatus" href="#" title="Application Status"><span class="material-icons">info</span><span class="text"> Application Status</span></a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            @RenderBody()
+        </main>
+    </div>
+    <hr />
+    <footer>
+        <div>
+            <p class="copyright text-center">
+                ©
+                <script>
+                    document.write(new Date().getFullYear())
+                </script>
+                EXL. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <div class="modal show fade" id="appStatusTableModal" tabindex="-1" aria-labelledby="tableModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tableModalLabel">Application Status Detail</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-wrapper" width="100%">
+                        <table id="appStatusTable" class="table table-bordered display nowrap" style="width:100%; font-size:12px;">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th style="width:30%;">Title</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>In Waiting Queue</td>
+                                    <td>The case is allocated to user for processing. The user has not yet started working on the case.</td>
+                                </tr>
+                                <tr><td>Work In Progress</td><td>The assigned user is working on the case.</td></tr>
+                                <tr><td>Provider already credentialled</td><td>The provider has already been credentialled during the last 24 months and does not need to be credentialled again.</td></tr>
+                                <tr><td>Missing Information / Documents</td><td>Either some piece of information / document is missing / not shared / incomplete / expired and the assigned user has approached provider seeking for the requested information</td></tr>
+                                <tr><td>PSV Red Flag</td><td>A red flag has been detected while performing PSV checks. Explanation has been asked from the provider on the same.</td></tr>
+                                <tr><td>Submitted for Credentialing</td><td>The case has been processed and a final package has been generated and shared ahead with Committee for decision.</td></tr>
+                                <tr><td>Credentialing Approved</td><td>Medical committee has approved the provider credentialing request.</td></tr>
+                                <tr><td>Credentialing Rejected</td><td>Medical committee has rejected the provider credentialing request.</td></tr>
+                                <tr><td>Provider Not Responding</td><td>Provider is not responding on missing information / documents even post three follow-ups.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Toast Container -->
+    <div aria-live="polite" aria-atomic="true" class="position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 1080; width: 600px;">
+        <div id="globalToast" class="toast align-items-center text-white bg-success border-0 w-100 shadow" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2">
+                    <span id="toastIcon"></span>
+                    <span id="toastMessage">Success message here.</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+
+    @RenderSection("scripts", required: false)
+    <script src="~/Scripts/CRM/Provider/layout.js"></script>
+</body>
+</html>

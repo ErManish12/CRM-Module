@@ -1,0 +1,10 @@
+﻿@using CRM.Common;
+@{
+    var userRole = System.Web.HttpContext.Current.Session["UserRole"] as string;
+
+    if (userRole == Constants.PROVIDER_ADMIN || userRole == Constants.PROVIDER_USERAGENT || userRole == Constants.PROVIDER_QA)
+    {
+
+        Layout = "~/Views/Shared/_Layout_Provider.cshtml";
+    }
+}

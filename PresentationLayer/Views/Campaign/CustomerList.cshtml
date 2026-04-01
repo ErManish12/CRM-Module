@@ -1,0 +1,214 @@
+﻿@using CRM.UI.Helpers;
+@using System.Collections.Generic;
+@model CRM.Models.CampaignFilter
+@{
+    ViewBag.Title = "CustomerList";
+}
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/bootstrap.js"></script>
+<script src="~/Scripts/CRM/Campaign/CampaignFilterCustomerList.js"></script>
+<script src="~/Scripts/CRM/Common.js"></script>
+<style type="text/css">
+    form .error {
+        color: #ff0001;
+    }
+
+    tblCampaignCustomerList th {
+        font-size: 0.80em;
+    }
+
+    tblCampaignCustomerList td {
+        font-size: 0.75em;
+    }
+
+    tblCampaignCustomerList tr.dtrg-level-0 td {
+        font-size: 1.1em;
+    }
+</style>
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "Campaign_CustomerList" }))
+{
+    @Html.AntiForgeryToken()
+
+
+    <div class="container" style="padding-top: 10px; padding-bottom: 10px">
+        <div class="row">
+            <div class="col-md-10">
+                <h2>Customer List</h2>
+                <input type="hidden" id="hdnCampaign_ID" value="@(Model != null?@Model.Campaign_ID:0)" />
+                <input type="hidden" id="hdntarget_volume" value="@(Model != null?@Model.TargetVolume:"0")" />
+
+            </div>
+            <div class="col-md-2" id="divBackToCustomerList">
+                @if (!CommonHelper.ThisUserSession.NewCampaign)
+                {
+                    <a id="aLinkToSearchPage" href="javascript:navigateBackToSearch()"> Back to Campaign List</a>
+
+                }
+            </div>
+        </div>
+
+        @*<div class="row">
+                <div class="col-md-2 form-group ">
+                    @Html.Label("Customer TableName", htmlAttributes: new { @class = "control-label" }):
+                </div>
+                <div class="col-md-2 form-group">
+                    @Html.Label((Model != null && Model != null) ? Model.Customer_TableName : "", htmlAttributes: new { @class = "control-label col-md-6" })
+                </div>
+            </div>*@
+        @if (Model != null && Model.Sample_Selection == "SS001")
+        {
+            <hr />
+            <div class="container bg-light border rounded-3" title="Search">
+                <div class="row">
+                    <div style="text-decoration: underline; margin: 10px">Campaign Search Criteria</div>
+                </div>
+                @*<div class="row">
+                        &nbsp;
+                    </div>*@
+                <div class="row" style="margin: 10px">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            @Html.Label("Table Name", htmlAttributes: new { @class = "control-label", @style = "font-weight: bold" })
+                            <div class="col-md-10">
+                                @Html.Label((Model != null) ? Model.Customer_TableName : "", htmlAttributes: new { @class = "control-label col-md-6" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            @Html.Label("State", htmlAttributes: new { @class = "control-label", @style = "font-weight: bold" })
+                            <div class="col-md-10">
+                                @Html.Label((Model != null) ? (!string.IsNullOrWhiteSpace(Model.Criteria_State) ? Model.Criteria_State : "(not selected)") : "", htmlAttributes: new { @class = "control-label col-md-6" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            @Html.Label("Product", htmlAttributes: new { @class = "control-label", @style = "font-weight: bold" })
+                            <div class="col-md-10">
+                                @Html.Label((Model != null) ? (!string.IsNullOrWhiteSpace(Model.Criteria_Product) ? Model.Criteria_Product : "(not selected)") : "", htmlAttributes: new { @class = "control-label col-md-6" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            @Html.Label("Decile", htmlAttributes: new { @class = "control-label", @style = "font-weight: bold" })
+                            <div class="col-md-10">
+                                @Html.Label((Model != null) ? Convert.ToString(Model.Criteria_Decile) : "", htmlAttributes: new { @class = "control-label col-md-6" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            @Html.Label("Tenure", htmlAttributes: new { @class = "control-label", @style = "font-weight: bold" })
+                            <div class="col-md-10">
+                                @Html.Label((Model != null) ? Model.Criteria_Tenure : "", htmlAttributes: new { @class = "control-label col-md-6" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            @Html.Label("Target Volume", htmlAttributes: new { @class = "control-label", @style = "font-weight: bold" })
+                            <div class="col-md-10">
+                                @Html.Label((Model != null) ? Model.TargetVolume : "", htmlAttributes: new { @class = "control-label col-md-6" })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        }
+        <div class="row">
+            &nbsp;
+        </div>
+
+        <div class="container bg-light border rounded-3">
+            <div style="text-decoration: underline; margin: 10px">Campaign Customer List</div>
+            <div class="container" style="padding-top: 10px; padding-bottom: 10px">
+                <div id="divCustomerData">
+                    @*@if (!CommonHelper.ThisUserSession.NewCampaign)
+                        {*@
+                    <table class="table w-100 " id="tblCampaignCustomerList">
+                    </table>
+                    @*}*@
+                </div>
+                @*@if (Model != null && Model.Campaign_Customer != null && Model.Campaign_Customer.Count > 0)
+                    {
+                    }
+                    else
+                    {
+
+                        <div style="padding-top: 10px; padding-bottom: 10px; text-align: center">
+                            There is no customer associated with this Campaign ID with selected filters.
+                        </div>
+                    }*@
+
+                <div style="padding-top: 10px; padding-bottom: 10px; text-align: center" id="div_NoCustomer">
+                    There is no customer associated with this Campaign ID with selected filters.
+                </div>
+
+                <div class="row">
+                    &nbsp;
+                </div>
+                @*<div class="row" id="div_Save">
+                        <div class="col-md-11">   </div>
+
+                        <div class="col-md-1">
+                            <div class="form-group">
+                                <input type="button" value="Save" class="btn btn-default btn-primary" id="btnSave" />
+                            </div>
+                        </div>
+
+                    </div>
+                    <div id="div_TargetMsg" style="padding-top: 10px; padding-bottom: 10px; text-align: center">Adequate records not present. kindly change the filter criteria to be able to save the output records</div>*@
+
+                @if (CommonHelper.ThisUserSession.NewCampaign && Model != null && Model.Sample_Selection == "SS001")//&& Model.Campaign_Customer != null && Model.Campaign_Customer.Count > 0
+                {
+                    <div class="row" id="div_Save">
+                        <div class="col-md-11">   </div>
+
+                        <div class="col-md-1">
+                            <div class="form-group">
+                                <input type="button" value="Save" class="btn btn-default btn-primary" id="btnSave" />
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div id="div_TargetMsg" style="padding-top: 10px; padding-bottom: 10px; text-align: center">Adequate records not present. kindly change the filter criteria to be able to save the output records</div>
+                }
+                @*if (Convert.ToInt32(Model.TargetVolume) <= Model.Campaign_Customer.Count)
+                    {
+                        <div class="row">
+                            <div class="col-md-11">   </div>
+
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <input type="button" value="Save" class="btn btn-default btn-primary" id="btnSave" />
+                                </div>
+                            </div>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div style="padding-top: 10px; padding-bottom: 10px; text-align: center">Adequate records not present. kindly change the filter criteria to be able to save the output records</div>
+                    }*@
+
+                @if (CommonHelper.ThisUserSession.NewCampaign && Model != null && Model.Sample_Selection == "SS002")
+                {
+                    <div style="padding-top: 10px; padding-bottom: 10px; text-align: center">
+                        Uploaded data has been saved, so further Saving of data is not needed
+                    </div>
+                }
+            </div>
+        </div>
+
+        @*<div class="container bg-light border rounded-3" id="divCustomerListData">
+
+            </div>*@
+    </div>
+}

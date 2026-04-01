@@ -1,0 +1,118 @@
+﻿@model CRM.Models.CampaignBasicDetails
+@{
+    ViewBag.Title = "Campaign Search";
+    //Layout = "~/Views/Shared/_Layout_Campaign.cshtml";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style type="text/css">
+    .dropDownFont {
+        font-weight: 600;
+    }
+
+    form .error {
+        color: #ff0001;
+    }
+</style>
+<title>CRM - Campaign Search</title>
+<link href="~/Content/chosen.min.css" rel="stylesheet" />
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+<script src="~/Scripts/chosen.jquery.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/bootstrap.js"></script>
+<script src="~/Scripts/CRM/Campaign/SearchCampaign.js"></script>
+<script src="~/Scripts/CRM/Common.js"></script>
+<div class="row">
+    <div class="col-md-10"><h2>Campaign Basic Details</h2>
+    </div>
+    <div class="col-md-2">
+        <input type="button" value="New Campaign" class="btn btn-default btn-primary" id="btnNewCampaign" />
+    </div>
+</div>
+    
+    <hr />
+    @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "formCampaignSearch" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="container bg-light border rounded-3" title="Search">
+
+            <div class="container" style="padding-top: 10px; padding-bottom: 10px">
+                @*@Html.ValidationSummary(true, "", new { @class = "text-danger" })*@
+                <div class="row">
+                    &nbsp;
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.Label("Campaign Name", htmlAttributes: new { @class = "control-label col-md-6" })
+                            <div class="col-md-10">
+
+                                @Html.EditorFor(model => model.Campaign_Name, new { htmlAttributes = new { @class = "form-control" } })
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.Label("Campaign Type", htmlAttributes: new { @class = "control-label col-md-6" })
+                            <div class="col-md-10">
+                                @Html.DropDownListFor(model => model.Campaign_Type, ViewData["CampaignType"] as List<SelectListItem>, new { htmlAttributes = new { @class = "form-control" } })
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.Label("Start Date", htmlAttributes: new { @class = "control-label col-md-6" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.Start_Date, "{0:yyyy-MM-dd}", new { htmlAttributes = new { @class = "form-control", @type = "date" } })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-md-5">  </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <input type="button" value="Search" class="btn btn-default btn-primary" id="btnSearch" />
+                        </div>
+
+                    </div>
+                    <div class="col-md-5"></div>
+
+                </div>
+                <div class="row">
+                    &nbsp;
+                </div>
+                <div class="container bg-light border rounded-3" id="divSearchData">
+                    <div style="text-decoration: underline; margin: 10px">Search results for Campaign(s)</div>
+                    <div class="container" style="padding-top: 10px; padding-bottom: 10px">
+                        <table class="table w-100 " id="tblCampaignBasicDetails">
+                        </table>
+                    </div>
+                </div>
+                <div class="container bg-light border rounded-3" id="divCreateNew">
+                    <div style="text-decoration: underline; margin: 10px">Search results for Campaign(s)</div>
+                    <div class="container" style="padding-top: 10px; padding-bottom: 10px; text-align: center">
+                        No records found.
+                        @*@if (CRM.UI.Helpers.CommonHelper.ThisUserSession != null && CRM.UI.Helpers.CommonHelper.ThisUserSession.SessionMode == "new")*@
+                        @*{*@
+                        <p>
+                            @*@Html.ActionLink("Create New", null, null, new { href = "javascript:routeToAddNewCustomer();" })*@
+                        </p>
+                        @*}*@
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    }
